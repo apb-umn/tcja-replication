@@ -10,7 +10,7 @@ etr_full,etr: all firms,-0.611624
 etr_full_se,"etr: all firms, SE",0.108445
 etr_drop,etr: excluding litigants,-0.630527
 etr_drop_se,"etr: excluding litigants, SE",0.109806
-share_full,share: all firms,0.750231
-share_full_se,"share: all firms, SE",0.156681
-share_drop,share: excluding litigants,0.745649
-share_drop_se,"share: excluding litigants, SE",0.158332
+share_full,share: all firms,0.777565
+share_full_se,"share: all firms, SE",0.158944
+share_drop,share: excluding litigants,0.773471
+share_drop_se,"share: excluding litigants, SE",0.160654

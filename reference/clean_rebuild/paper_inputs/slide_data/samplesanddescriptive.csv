@@ -16,8 +16,8 @@ workedExampleGapPp,Worked example: pre-TCJA exposure gap between the two firms (
 workedExampleIntlPp,Worked example: differential Intl closure = |--Intl| - gap (pp),3.9,str
 workedExampleEtrPp,Worked example: differential ETR rise = |--ETR| - gap (pp),3.1,str
 workedExampleOtherPp,Worked example: differential movement in the other channels = -(Intl closure - ETR rise) (pp),-0.8,str
-closureRatioMin,Income-location closure ratio: min across clip variants,1.10,str
-closureRatioMax,Income-location closure ratio: max across clip variants,1.32,str
+closureRatioMin,Income-location closure ratio: min across clip variants,1.11,str
+closureRatioMax,Income-location closure ratio: max across clip variants,1.33,str
 revenueSharePreMean,Foreign revenue share: mean pre-TCJA (2013-16),27,pct
 revenueSharePostMean,Foreign revenue share: mean post-TCJA (2019-22),26.7,pct
 pharmaSampleFirmYears,Pharma 2017 profitable sample,62,int
@@ -25,16 +25,16 @@ fdiiClaimantsCount,FDII channel test: N claimants (body 'Direct test of the FDII
 fdiiNonClaimantsCount,FDII channel test: N non-claimants,1671,int
 commonFirmCorrelation,A.15 real-activity: common-firm correlation between max-info panel and substitution panel,0.94,str
 foreignShareDeclinePct,Typical exposed firm: percent decline in its foreign profit share,10,pct
-foreignShareDeclinePp,Typical exposed firm: foreign share pp decline (derived headline),1.32,str
-profitVsRevenueResponseRatio,Profit vs revenue response ratio,25,str
-incomeLocPerPpForeignShare,Profit location: implied foreign-share - for -10 vs -5 firm (pp),-3.8,str
-incomeLocPerPpLogShare,Profit location: implied log foreign-share - for -10 vs -5 firm (log pts),-0.19,str
-incomeLocPerPpPiDom,Profit location: implied --dom/assets - for -10 vs -5 firm (pp),+0.79,str
-incomeLocPerPpPiFo,Profit location: implied --fo/assets - for -10 vs -5 firm (pp),-0.54,str
-profitPerPpClosure,Foreign profit share: implied - per 1pp Intl closure (pp),1.04,str
-revenuePerPpClosure,Foreign revenue share: implied - per 1pp Intl closure (pp),0.04,str
-crossCheckMainImpliedShare,R and D split (All): foreign-share - per 1pp benefit (pp),0.75,str
-crossCheckMainImpliedEtr,R and D split (All): implied ETR - per 1pp benefit (pp),0.57,str
+foreignShareDeclinePp,Typical exposed firm: foreign share pp decline (derived headline),1.33,str
+profitVsRevenueResponseRatio,Profit vs revenue response ratio,21,str
+incomeLocPerPpForeignShare,Profit location: implied foreign-share - for -10 vs -5 firm (pp),-3.9,str
+incomeLocPerPpLogShare,Profit location: implied log foreign-share - for -10 vs -5 firm (log pts),-0.20,str
+incomeLocPerPpPiDom,Profit location: implied --dom/assets - for -10 vs -5 firm (pp),+0.80,str
+incomeLocPerPpPiFo,Profit location: implied --fo/assets - for -10 vs -5 firm (pp),-0.56,str
+profitPerPpClosure,Foreign profit share: implied - per 1pp Intl closure (pp),1.05,str
+revenuePerPpClosure,Foreign revenue share: implied - per 1pp Intl closure (pp),0.05,str
+crossCheckMainImpliedShare,R and D split (All): foreign-share - per 1pp benefit (pp),0.78,str
+crossCheckMainImpliedEtr,R and D split (All): implied ETR - per 1pp benefit (pp),0.59,str
 rdBinLowMax,"R and D bin: Low cutoff (R and D/assets, pct)",0,str
 rdBinMidLow,"R and D bin: Middle lower bound (R and D/assets, pct)",0.02,str
 rdBinMidHigh,R and D bin: Middle upper bound = High threshold (pct),1.0,str
@@ -44,5 +44,5 @@ cvMedianAbsErrPp,A.6 cross-validation: median |derived - stated ETR| (pp),0.00,s
 cvIqrLowPp,A.6 cross-validation: IQR lower bound (pp),-0.02,str
 cvIqrHighPp,A.6 cross-validation: IQR upper bound (pp),+0.04,str
 balanceRuleBetaIntl,A.15 balance rule (1+/1+): --Intl,-0.765,coef
-balanceRuleBetaShare,A.15 balance rule (1+/1+): --share,+0.00780,coef
+balanceRuleBetaShare,A.15 balance rule (1+/1+): --share,+0.00809,coef
 balanceRuleBetaEtr,A.15 balance rule (1+/1+): --ETR (pass-through),-0.643,coef

@@ -369,10 +369,13 @@ def build_intl_pre_for_foreign_share(long_df: pd.DataFrame) -> pd.Series:
     pre_any = any_obs[any_obs.index.get_level_values("recon_year").isin(PRE_YEARS_SHORT)]
     eligible = pre_any.groupby("gvkey").size()
     eligible = eligible[eligible >= 2].index
+    # Exposure construction A (2026-11-29): a year with reconciliation rows but no
+    # International line counts as zero. Before, such years were skipped (construction B).
+    intl_fy_a = intl_fy.reindex(any_obs.index, fill_value=0.0)
     pre_intl = (
-        intl_fy[
-            intl_fy.index.get_level_values("recon_year").isin(PRE_YEARS_SHORT)
-            & intl_fy.index.get_level_values("gvkey").isin(eligible)
+        intl_fy_a[
+            intl_fy_a.index.get_level_values("recon_year").isin(PRE_YEARS_SHORT)
+            & intl_fy_a.index.get_level_values("gvkey").isin(eligible)
         ]
         .groupby("gvkey")
         .mean()

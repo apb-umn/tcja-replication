@@ -5,29 +5,29 @@ passthroughBetaIntlSig,Pass-through first stage: significance,***,stars
 passthroughBetaEtr,Pass-through reduced form: - on ETR,-0.612,coef
 passthroughBetaEtrSe,Pass-through reduced form: SE of -,0.108,se
 passthroughBetaEtrSig,Pass-through reduced form: significance,***,stars
-incomeLocBetaForeignShare,Income location: - on foreign PI share,+0.00750,coef
-incomeLocBetaForeignShareSe,Income location: SE,0.00157,se
+incomeLocBetaForeignShare,Income location: - on foreign PI share,+0.00778,coef
+incomeLocBetaForeignShareSe,Income location: SE,0.00159,se
 incomeLocBetaForeignShareSig,Income location: significance,***,stars
-incomeLocBetaLogForeignShare,Income location: - on log(foreign share),+0.03872,coef
-incomeLocBetaLogForeignShareSe,Income location: SE of log -,0.00711,se
+incomeLocBetaLogForeignShare,Income location: - on log(foreign share),+0.04035,coef
+incomeLocBetaLogForeignShareSe,Income location: SE of log -,0.00708,se
 incomeLocBetaLogForeignShareSig,Income location: significance of log -,***,stars
-incomeLocBetaIntlSubsample,Income-location subsample: - on the International contribution (denominator for profitPerPpClosure),-0.722,coef
-incomeLocBetaEtrSubsample,Income-location subsample: - on ETR (used for closure ratio denominator),-0.570,coef
-incomeLocClosureRatio,Income-location closure ratio: |--share| / |--ETR| (denominator = ETR on same subsample),1.32,str
-realOutcomePiDomAssets,Real outcome: - on -^dom/assets (spec 2),-0.00158,coef
-realOutcomePiDomAssetsSe,Real outcome: SE of -^dom/assets -,0.00040,se
+incomeLocBetaIntlSubsample,Income-location subsample: - on the International contribution (denominator for profitPerPpClosure),-0.740,coef
+incomeLocBetaEtrSubsample,Income-location subsample: - on ETR (used for closure ratio denominator),-0.585,coef
+incomeLocClosureRatio,Income-location closure ratio: |--share| / |--ETR| (denominator = ETR on same subsample),1.33,str
+realOutcomePiDomAssets,Real outcome: - on -^dom/assets (spec 2),-0.00159,coef
+realOutcomePiDomAssetsSe,Real outcome: SE of -^dom/assets -,0.00041,se
 realOutcomePiDomAssetsSig,Real outcome: significance,***,stars
-realOutcomePiFoAssets,Real outcome: - on -^fo/assets (spec 2),+0.00109,coef
-realOutcomePiFoAssetsSe,Real outcome: SE of -^fo/assets -,0.00044,se
+realOutcomePiFoAssets,Real outcome: - on -^fo/assets (spec 2),+0.00111,coef
+realOutcomePiFoAssetsSe,Real outcome: SE of -^fo/assets -,0.00045,se
 realOutcomePiFoAssetsSig,Real outcome: significance,**,stars
-geoRevenueBetaForeignShare,Foreign revenue share: - (audited 2026-05),+0.00060,coef
-geoRevenueBetaForeignShareSe,Foreign revenue share: SE,0.00088,se
-geoRevenueBetaForeignShareSig,Foreign revenue share: significance (n.s.),,stars
-windfallThetaCapex,Windfall: - on capex/A (spec 3),-0.012,coef
+geoRevenueBetaForeignShare,Foreign revenue share: - (firm + ind-by-year FE),+0.00037,coef
+geoRevenueBetaForeignShareSe,Foreign revenue share: SE,0.00082,se
+geoRevenueBetaForeignShareSig,Foreign revenue share: significance,,stars
+windfallThetaCapex,Windfall: - on capex/A (spec 3),-0.049,coef
 windfallThetaCapexSe,Windfall: SE,0.030,se
-windfallThetaRd,Windfall: - on R and D/A (spec 3),-0.056,coef
+windfallThetaRd,Windfall: - on R and D/A (spec 3),-0.054,coef
 windfallThetaRdSe,Windfall: SE,0.156,se
-windfallThetaTotalInv,Windfall: - on total inv/A (spec 3),-0.001,coef
+windfallThetaTotalInv,Windfall: - on total inv/A (spec 3),-0.051,coef
 windfallThetaTotalInvSe,Windfall: SE,0.073,se
 windfallThetaDebt,Windfall: - on debt change,-0.362,coef
 windfallThetaDebtSe,Windfall: SE,0.127,se

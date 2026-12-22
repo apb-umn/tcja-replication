@@ -646,10 +646,13 @@ def _fdii_claimant_counts():
     pre_any = any_obs[any_obs.index.get_level_values("recon_year").isin(pre_years)]
     elig = pre_any.groupby("gvkey").size()
     elig = elig[elig >= 2].index
+    # Exposure construction A (2026-11-29): a year with reconciliation rows but no
+    # International line counts as zero. Before, such years were skipped (construction B).
+    intl_fy_a = intl_fy.reindex(any_obs.index, fill_value=0.0)
     pre_intl = (
-        intl_fy[
-            intl_fy.index.get_level_values("recon_year").isin(pre_years)
-            & intl_fy.index.get_level_values("gvkey").isin(elig)
+        intl_fy_a[
+            intl_fy_a.index.get_level_values("recon_year").isin(pre_years)
+            & intl_fy_a.index.get_level_values("gvkey").isin(elig)
         ]
         .groupby("gvkey")
         .mean()
@@ -799,47 +802,31 @@ def emit_regression_headlines():
     e.add("realOutcomePiFoAssetsSe", "Real outcome: SE of π^fo/assets β", pi_fo[2], "se")
     e.add("realOutcomePiFoAssetsSig", "Real outcome: significance", pi_fo[1], "stars")
 
-    # ── Foreign revenue share — parse from tbl_geo_revenue_share.tex ─────────
-    geo_rev = (
-        ROOT / "data" / "analysis" / "tables" / "substitution" / "tbl_geo_revenue_share.tex"
-    ).read_text()
-    # The headline row reports β and SE; format may vary. Try a few patterns.
-    m = re.search(r"Foreign revenue share[^\n]*?&\s*\$?([+\-][\d.]+)\$?\^?\{?(\**)\}?\$?\s*&\s*\$?\(([\d.]+)\)\$?", geo_rev)
-    if m:
-        e.add("geoRevenueBetaForeignShare", "Foreign revenue share: β", m.group(1), "coef")
-        e.add("geoRevenueBetaForeignShareSe", "Foreign revenue share: SE", m.group(3), "se")
-        e.add("geoRevenueBetaForeignShareSig", "Foreign revenue share: significance", m.group(2), "stars")
-    else:
-        # Fallback: hardcode the audited values
-        e.add("geoRevenueBetaForeignShare", "Foreign revenue share: β (audited 2026-05)", "+0.00060", "coef")
-        e.add("geoRevenueBetaForeignShareSe", "Foreign revenue share: SE", "0.00088", "se")
-        e.add("geoRevenueBetaForeignShareSig", "Foreign revenue share: significance (n.s.)", "", "stars")
+    # ── Foreign revenue share — firm + industry-by-year FE, the paper's spec ──
+    # Read from the regression summary. (Until 2026-12-22 a pattern search on
+    # tbl_geo_revenue_share.tex never matched and typed values were used.)
+    geo = _geo_revenue_summary()["results"]["ind_yr"]
+    geo_t = abs(geo["coef"] / geo["se"])
+    geo_sig = "***" if geo_t > 2.576 else "**" if geo_t > 1.96 else "*" if geo_t > 1.645 else ""
+    e.add("geoRevenueBetaForeignShare", "Foreign revenue share: β (firm + ind-by-year FE)", f"{geo['coef']:+.5f}", "coef")
+    e.add("geoRevenueBetaForeignShareSe", "Foreign revenue share: SE", f"{geo['se']:.5f}", "se")
+    e.add("geoRevenueBetaForeignShareSig", "Foreign revenue share: significance", geo_sig, "stars")
 
     # ── Windfall investment elasticities — parse from tbl_main_elasticity.tex ─
     inv = (
         ROOT / "data" / "analysis" / "tables" / "investment" / "tbl_main_elasticity.tex"
     ).read_text()
-    # Row: `$W_i \times \text{post}$ & -0.012 & -0.012 & -0.012 & -0.027 & -0.056 & ... \\`
-    # We want spec (3) for each outcome family: positions 3, 7, 11 (1-indexed past label).
-    m = re.search(r"\$W_i \\times \\text\{post\}\$\s*((?:&\s*-?\d+\.\d+\s*)+)\\\\", inv)
-    if m:
-        coefs = re.findall(r"-?\d+\.\d+", m.group(1))
-        # 12 specs total, want indices 2, 6, 10 (zero-indexed for spec 3 of each family)
-        capex_coef = float(coefs[2])
-        rd_coef = float(coefs[6])
-        total_coef = float(coefs[10])
-    else:
-        capex_coef, rd_coef, total_coef = -0.012, -0.056, -0.001
-
-    # SEs on the next line
-    m_se = re.search(r"\$W_i \\times \\text\{post\}\$.*?\\\\.*?&\s*\(([\d.]+)\)(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?(?:\s*&\s*\(([\d.]+)\))?", inv, re.DOTALL)
-    if m_se:
-        ses = [float(g) for g in m_se.groups() if g is not None]
-        capex_se = ses[2] if len(ses) > 2 else 0.038
-        rd_se = ses[6] if len(ses) > 6 else 0.158
-        total_se = ses[10] if len(ses) > 10 else 0.085
-    else:
-        capex_se, rd_se, total_se = 0.038, 0.158, 0.085
+    # Row: `$W_i \times \text{post}$ & -0.049 & ... & -0.064** & ... \\`, SEs on the next line.
+    # 12 specs; we want spec (3) of each outcome family (columns 3, 7, 11).
+    # Cells may carry stars, so split on "&" rather than match digits only.
+    inv_lines = inv.splitlines()
+    row = next(k for k, line in enumerate(inv_lines) if line.startswith(r"$W_i \times \text{post}$"))
+    coefs = [float(c.strip().rstrip("\\ ").rstrip("*")) for c in inv_lines[row].split("&")[1:]]
+    ses = [float(c.strip().rstrip("\\ ").strip("()")) for c in inv_lines[row + 1].split("&")[1:]]
+    if len(coefs) != 12 or len(ses) != 12:
+        raise ValueError("tbl_main_elasticity.tex: expected 12 coefficients and 12 standard errors")
+    capex_coef, rd_coef, total_coef = coefs[2], coefs[6], coefs[10]
+    capex_se, rd_se, total_se = ses[2], ses[6], ses[10]
 
     e.add("windfallThetaCapex", "Windfall: θ on capex/A (spec 3)", _round_sig(capex_coef, 3), "coef")
     e.add("windfallThetaCapexSe", "Windfall: SE", f"{capex_se:.3f}", "se")
@@ -859,9 +846,7 @@ def emit_regression_headlines():
         e.add("windfallThetaDebtSe", "Windfall: SE", m.group(3), "se")
         e.add("windfallThetaDebtSig", "Windfall: significance", m.group(2), "stars")
     else:
-        e.add("windfallThetaDebt", "Windfall: θ on debt (audited)", "-0.327", "coef")
-        e.add("windfallThetaDebtSe", "Windfall: SE", "0.135", "se")
-        e.add("windfallThetaDebtSig", "Windfall: significance", "**", "stars")
+        raise ValueError("tbl_windfall_decomposition.tex: debt row not found")
 
     # ── Hardcoded: NI-spike thetas (currently only in figure captions) ───────
     # build_investment_elasticity.py computes these at runtime; not exported to CSV.
@@ -905,7 +890,9 @@ def emit_sample_sizes_and_derived():
         ROOT / "data" / "analysis" / "tables" / "substitution" / "tbl_substitution_main.tex"
     ).read_text()
     m = re.search(r"\$N\$ firms\s*&\s*(\d+)", sub_main)
-    n_did = int(m.group(1)) if m else 1277
+    if not m:
+        raise ValueError("tbl_substitution_main.tex: firm count not found")
+    n_did = int(m.group(1))
     e.add("didSampleFirms", "Substitution / pass-through DiD: N firms", n_did, "int")
 
     # ── Real-outcomes sample sizes (right column of tbl_real_outcomes.tex) ──
@@ -919,10 +906,7 @@ def emit_sample_sizes_and_derived():
         e.add("realOutcomeNPiDom", "Income location: N firms for π^dom/assets outcome", int(n_matches[2]), "int")
         e.add("realOutcomeNPiFo", "Income location: N firms for π^fo/assets outcome", int(n_matches[3]), "int")
     else:
-        # Fallback to audited values
-        e.add("realOutcomeNForeignShare", "Income location: N firms (foreign share)", 825, "int")
-        e.add("realOutcomeNPiDom", "Income location: N firms (π^dom/assets)", 832, "int")
-        e.add("realOutcomeNPiFo", "Income location: N firms (π^fo/assets)", 822, "int")
+        raise ValueError("tbl_real_outcomes.tex: sample sizes not found")
 
     # ── Geographic revenue share sample sizes ────────────────────────────────
     geo_summary = _geo_revenue_summary()
@@ -949,7 +933,7 @@ def emit_sample_sizes_and_derived():
     e.add(
         "realActivitySampleFirms",
         "Real-activity max-information panel: N firms (largest outcome subsample)",
-        max(rad_ns) if rad_ns else 1926,
+        max(rad_ns),
         "int",
     )
 
@@ -961,9 +945,9 @@ def emit_sample_sizes_and_derived():
     m_fr = re.search(r"Firms\s*((?:&\s*\d+\s*){4,})", inv_main)
     if m_fr:
         firm_ns = re.findall(r"\d+", m_fr.group(1))
-        windfall_n = int(firm_ns[3]) if len(firm_ns) >= 4 else 1354
+        windfall_n = int(firm_ns[3])
     else:
-        windfall_n = 1354
+        raise ValueError("tbl_main_elasticity.tex: firm counts not found")
     e.add("windfallSampleFirms", "Windfall: max-info sample N firms (Strat. B)", windfall_n, "int")
 
     # ── Derived stats from the regression coefficients ───────────────────────
@@ -1315,14 +1299,13 @@ def emit_remaining_pipeline():
     closure = pd.read_csv(
         ROOT / "data" / "analysis" / "output" / "robustness" / "foreign_share_closure_ratio_by_clip.csv"
     )
-    base = closure[(closure["clip_variant"] == "clip_15pp") & (closure["spec"] == "firm_fe_industry_year_fe")]
+    base = closure[(closure["clip_variant"] == "clip_15pp_baseline") & (closure["spec"] == "firm_fe_industry_year_fe")]
     if len(base):
         b0 = base.iloc[0]
         e.add("clipFifteenPpBetaIntl",       "A.14 clip ±15pp baseline: β_Intl (foreign-share subsample)", f"{b0['beta_intl_same_sample']:.3f}", "coef")
         e.add("clipFifteenPpRatioShareIntl", "A.14 clip ±15pp baseline: Share/Intl ratio",                  f"{b0['ratio_100x_beta_share_over_abs_beta_intl']:.2f}", "str")
     else:
-        e.add("clipFifteenPpBetaIntl",       "A.14 clip ±15pp baseline: β_Intl (fallback)", "-0.733", "coef")
-        e.add("clipFifteenPpRatioShareIntl", "A.14 clip ±15pp baseline: Share/Intl ratio (fallback)", "0.97", "str")
+        raise ValueError("closure-ratio CSV: clip_15pp_baseline row not found")
     for variant, suffix in [
         ("clip_10pp", "TenPp"),
         ("clip_20pp", "TwentyPp"),

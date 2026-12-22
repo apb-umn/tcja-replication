@@ -23,6 +23,8 @@ PANEL = os.path.join(B.script_dir, '..', 'data', 'analysis', 'output',
                      'tax_reconciliation_panel_v4.csv')
 OUT_JSON = os.path.join(B.script_dir, '..', 'data', 'analysis', 'output',
                         'cash_etr_passthrough_summary.json')
+# Tracked copies for paper/slides_imf.tex (backup slide on cash taxes)
+OUT_INPUTS = os.path.join(B.script_dir, '..', 'paper', 'Inputs', 'tables')
 
 
 def main():
@@ -34,7 +36,7 @@ def main():
 
     # 2. Merge comp_txpd (cash taxes paid) from the canonical panel
     # [replication package] the canonical panel (v4) is not shipped; fall back to the
-    # base panel, one row per (gvkey, recon_year). Affects slide A.31 only.
+    # base panel, one row per (gvkey, recon_year).
     _src = PANEL if os.path.exists(PANEL) else os.path.join(B.script_dir, '..', 'data', 'analysis', 'output', 'tax_reconciliation_panel_base.csv')
     cp = pd.read_csv(_src, usecols=['gvkey', 'recon_year', 'comp_txpd'],
                      low_memory=False).drop_duplicates(['gvkey', 'recon_year'])
@@ -79,9 +81,20 @@ def main():
                   f"SE={row['se']:.4f}")
         summary['cash_etr_event'] = ev[['year', 'beta', 'se']].to_dict('records')
 
+    # 6. Book-ETR event study on the same panel, for the side-by-side figure
+    ev_book = B.run_panel_event(panel, 'etr_w', treat_col='intl_pre', ind_yr_fe=True)
+    ev_cash = ev.assign(outcome='cash_etr')[['outcome', 'year', 'beta', 'se']]
+    ev_book = ev_book.assign(outcome='book_etr')[['outcome', 'year', 'beta', 'se']]
+    pd.concat([ev_book, ev_cash]).to_csv(
+        os.path.join(OUT_INPUTS, 'cash_etr_event_study.csv'), index=False)
+    pd.DataFrame([{'key': k, 'coef': summary[k]['coef'], 'se': summary[k]['se'],
+                   'stars': summary[k]['stars'], 'n': summary[k]['n'], 'firms': summary[k]['G']}
+                  for k in ('book_etr', 'cash_etr')]).to_csv(
+        os.path.join(OUT_INPUTS, 'cash_etr_pooled.csv'), index=False)
+
     with open(OUT_JSON, 'w') as fh:
         json.dump(summary, fh, indent=2, default=float)
-    print(f"\nWrote {OUT_JSON}")
+    print(f"\nWrote {OUT_JSON} and cash_etr_*.csv in {OUT_INPUTS}")
 
 
 if __name__ == '__main__':

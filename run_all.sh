@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_all.sh -- rebuild every table, figure and number in tcja_draft5.tex from
+# run_all.sh -- rebuild every table, figure and number in tcja_draft6.tex from
 # data/tax_reconciliation_panel_shareable.csv + your own Compustat extract.
 #
 #   bash run_all.sh            full run (merge, analysis, paper inputs, PDF, comparison)
@@ -25,6 +25,8 @@ command -v "$JULIA" >/dev/null || { echo "julia not found (set JULIA=...)"; exit
 say "Julia: $($JULIA --version)"
 [ -f data/original/compustat_data.csv ] || { echo "Missing data/original/compustat_data.csv -- see data/original/README.md"; exit 1; }
 HAVE_SEG=0; [ -f data/original/compustat_segments.csv ] && HAVE_SEG=1
+# fatp and fatb (equipment and buildings) are only needed for Table B.4, Panel A
+HAVE_FAT=$($PYTHON -c "import csv; h=next(csv.reader(open('data/original/compustat_data.csv', newline=''))); print(int({'fatp','fatb'} <= set(h)))")
 HAVE_SUB=0; ls data/original/subsidiaries*.csv >/dev/null 2>&1 && HAVE_SUB=1
 say "Optional inputs: Compustat Segments=$HAVE_SEG, Exhibit 21 subsidiaries=$HAVE_SUB"
 mkdir -p data/analysis/{cache,output/slide_data,output/robustness,output/coverage_audit,tables,figures} paper/Inputs/slide_data
@@ -75,12 +77,24 @@ run "3.12 build_real_activity_dynamics.py (Table 8 inputs)"                     
 run "3.13 build_investment_elasticity.py (deferred-tax windfall, Sec. 3.2.4)"            $PYTHON $A/build_investment_elasticity.py
 run "3.14 build_firststage_event_studies.py (Fig. 3a-b, Table 7)"                       $PYTHON $A/build_firststage_event_studies.py
 run "3.15 build_robustness_ladder.py"                                                   $PYTHON $A/build_robustness_ladder.py
-run "3.16 cash_etr_passthrough.py (slides)"                                             $PYTHON $A/cash_etr_passthrough.py
+run "3.16 cash_etr_passthrough.py (cash taxes, Sec. 3.2.1)"                                             $PYTHON $A/cash_etr_passthrough.py
 run "3.17 build_pre_tcja_placebo_windows.py"                                            $PYTHON $A/build_pre_tcja_placebo_windows.py
 run "3.18 build_post_window_variants.py (Table 7 post-window rows)"                     $PYTHON $A/build_post_window_variants.py
 run "3.19 build_real_activity_post_window_variants.py"                                  $PYTHON $A/build_real_activity_post_window_variants.py
 run "3.20 build_real_activity_robustness.py (reads your raw Compustat file)"            $PYTHON $A/build_real_activity_robustness.py
 run "3.21 build_windfall_foreign_exposure_integration.py (Sec. 3.2.4 windfall control)" $PYTHON $A/build_windfall_foreign_exposure_integration.py
+
+run "3.22 foreign_share_drift.py (earlier exposure, placebo reforms; Table B.3)"         $PYTHON $A/foreign_share_drift.py
+run "3.23 foreign_share_pretrend.py (pre-trend with 2010-12 exposure, Sec. 3.2.2)"      $PYTHON $A/foreign_share_pretrend.py
+run "3.24 real_activity_event_years.py (year-by-year statement, Sec. 3.2.3)"            $PYTHON $A/real_activity_event_years.py
+if [ $HAVE_SEG = 1 ] && [ $HAVE_FAT = 1 ]; then
+  run "3.25 cszz_reconciliation.py (user-cost exposures; Table B.4, Panel A)"           $PYTHON $A/cszz_reconciliation.py
+else
+  cp data/precomputed/cszz_reconciliation.csv data/analysis/output/
+  say "3.25 cszz_reconciliation.py SKIPPED (needs compustat_segments.csv and fatp, fatb in compustat_data.csv); using precomputed aggregate results"
+fi
+run "3.26 build_gilti_elasticity.py (GILTI regressions, Sec. 4.2; Table B.5)"           $PYTHON $A/build_gilti_elasticity.py
+run "3.27 build_draft_robustness_inputs.py (collects Tables B.4 and B.5)"               $PYTHON $A/build_draft_robustness_inputs.py
 
 # ---------------------------------------------------------------- 4. paper inputs (datatool CSVs under paper/Inputs)
 run "4.1 build_slide_data.py (headline regression numbers, sample sizes)"         $PYTHON $A/build_slide_data.py
@@ -93,16 +107,21 @@ run "4.2 sync_slide_data.sh"                                                    
   done
   say "4.5 tables/build_appendix_reconciliation.py SKIPPED (needs extraction-stage files); using precomputed appendix_reconciliation.csv"
 )
-run "4.6 build_section4_same_sample.py (same-sample DiD + bootstrap draws for Table 9)" $PYTHON $A/build_section4_same_sample.py
-( cd paper && run "4.7 section4/code/theory_calibration.jl (Table 9, Julia)" $JULIA section4/code/theory_calibration.jl )
+run "4.6 build_section4_same_sample.py (same-sample DiD + bootstrap draws for Tables 9-10)" $PYTHON $A/build_section4_same_sample.py
+( cd paper && run "4.7 section4/code/theory_calibration.jl (Tables 9-10, Julia)" $JULIA section4/code/theory_calibration.jl )
+( cd paper/Inputs
+  for t in build_section4_bootstrap_table build_pillar_two_table build_mean_reversion_table build_case_study_samples build_draft_extras; do
+    run "4.7b tables/$t.py" $PYTHON tables/$t.py
+  done
+)
 run "4.8 build_category_diagnostics.py (Appendix A category table)"               $PYTHON $A/build_category_diagnostics.py
 ( cd paper/Inputs && run "4.9 check_inputs_consistency.py" $PYTHON check_inputs_consistency.py )
 
 # ---------------------------------------------------------------- 5. PDF
 if [ "${1:-}" != "--no-pdf" ]; then
   if command -v pdflatex >/dev/null; then
-    ( cd paper && run "5. pdflatex/bibtex tcja_draft5.tex" bash -c "pdflatex -interaction=nonstopmode tcja_draft5.tex && bibtex tcja_draft5 && pdflatex -interaction=nonstopmode tcja_draft5.tex && pdflatex -interaction=nonstopmode tcja_draft5.tex" )
-    say "PDF: paper/tcja_draft5.pdf"
+    ( cd paper && run "5. pdflatex/bibtex tcja_draft6.tex" bash -c "pdflatex -interaction=nonstopmode tcja_draft6.tex && bibtex tcja_draft6 && pdflatex -interaction=nonstopmode tcja_draft6.tex && pdflatex -interaction=nonstopmode tcja_draft6.tex" )
+    say "PDF: paper/tcja_draft6.pdf"
   else
     say "pdflatex not found; skipping the PDF (paper/Inputs is complete)"
   fi

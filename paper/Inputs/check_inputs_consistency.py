@@ -147,6 +147,73 @@ def main() -> None:
             f"{es['event_obs']} vs {es['pooled_obs']}"
         )
 
+    # 7. Section 4: the calibration must use the betas the paper prints, the EpsTwo
+    #    keys must equal the unsuffixed quadratic keys, and every eps cell that has a
+    #    solution must return beta_Share.  "NA" marks a cell with no solution.
+    calib = load("tables/theory_calibration.csv", "key")
+    check("theory_calibration betaShare == Table 7 beta_Share", float(calib["betaShare"]["value"]), beta_share, 1e-6)
+    check("theory_calibration betaIntl == beta_Intl on the share subsample",
+          float(calib["betaIntlAbs"]["value"]),
+          abs(float(profloc["incomeLocBetaIntlSubsample"]["value"])), TOL_DISPLAY)
+    for key, row in calib.items():
+        if key.endswith("EpsTwo") and key[: -len("EpsTwo")] in calib:
+            check(f"{key} == unsuffixed key", float(row["value"]), float(calib[key[: -len("EpsTwo")]]["value"]), 1e-6)
+    for eps in ("EpsTwo", "EpsThree", "EpsFour"):
+        for gilti in ("NoGilti", "Stat"):
+            for tau, omega in (("Zero", 0.35), ("Five", 0.30), ("Ten", 0.25)):
+                psi = calib[f"gPsi{gilti}{tau}{eps}"]["value"]
+                if psi == "NA":
+                    continue
+                home = float(calib[f"gRebooked{gilti}{tau}{eps}"]["value"])
+                check(f"gPsi{gilti}{tau}{eps} returns beta_Share", float(psi) / 100 * home / 100 / omega, beta_share, 1e-5)
+
+    # 8. Pillar Two (build_pillar_two_table.py) must use the same inversion as Section 4:
+    #    at eps = 2 the stock left in a GILTI-binding 5% haven is the worked example's S_post.
+    ptwo = load("tables/pillar_two.csv", "key")
+    check("Pillar Two stock (eps = 2) == Section 4 worked example S_post",
+          float(ptwo["ptSzeroGiltiEpsTwo"]["value"]), float(calib["exSPost"]["value"]), 1e-5)
+    check("Pillar Two share that comes home (eps = 3) == 1 - (6 / 9.5)^(1/2)",
+          float(ptwo["ptHomeGiltiEpsThree"]["value"]), 100 * (1 - (6 / 9.5) ** 0.5), 1e-5)
+
+    # 9. Mean reversion (build_mean_reversion_table.py): its baseline rows are Table 7.
+    mr = load("tables/mean_reversion.csv", "key")
+    check("mean_reversion baseline International == Table 7", float(mr["mrTcjaBaseIntl"]["value"]), beta_intl, 1e-5)
+    check("mean_reversion baseline ETR == Table 7", float(mr["mrTcjaBaseEtr"]["value"]), beta_etr, 1e-5)
+    check("mean_reversion baseline foreign share == Table 7", float(mr["mrTcjaBaseShare"]["value"]), beta_share, 5e-4)
+
+    # 10. Case-study samples (build_case_study_samples.py): the full sample is the Section 4 benchmark.
+    cs = load("tables/case_study_samples.csv", "key")
+    check("case_study_samples All Intl == betaIntlSame", float(cs["csAllIntl"]["value"]), float(calib["betaIntlSame"]["value"]), 1e-5)
+    check("case_study_samples All Etr == betaEtrSame", float(cs["csAllEtr"]["value"]), float(calib["betaEtrSame"]["value"]), 1e-5)
+    check("case_study_samples All Share == Table 7 beta_Share", float(cs["csAllShare"]["value"]), beta_share, 5e-4)
+    check("case_study_samples All firms == betaIntlSameG", float(cs["csAllFirms"]["value"]), float(calib["betaIntlSameG"]["value"]), 1e-6)
+
+    # 11. Bootstrap table (build_section4_bootstrap_table.py): point estimates are the eps cells.
+    bs = load("tables/section4_bootstrap_se.csv", "key")
+    for spec, cell in (("Base", "StatFiveEpsThree"), ("EpsTwo", "StatFiveEpsTwo"), ("EpsFour", "StatFiveEpsFour"),
+                       ("TauHZero", "StatZeroEpsThree"), ("TauHTen", "StatTenEpsThree")):
+        for out_key, calib_key in (("Psi", "gPsi"), ("TauF", "gTauF"), ("ShiftedPre", "gShiftedPre"), ("ShiftedPost", "gShiftedPost")):
+            check(f"bootstrap table {spec}{out_key} == {calib_key}{cell}",
+                  float(bs[f"bs{spec}{out_key}"]["value"]), float(calib[f"{calib_key}{cell}"]["value"]), 1e-5)
+
+    # 12. Draft extras (build_draft_extras.py): the GILTI moment must return its elasticity.
+    ex = load("tables/draft_extras.csv", "key")
+    x = abs(float(ex["giltiReportedBeta"]["value"])) / (0.065 * beta_share)
+    check("GILTI share still abroad == x / (1 + x)", float(ex["giltiReportedStayed"]["value"]), 100 * x / (1 + x), 1e-2)  # eta is estimated with the GILTI script's own beta_Share
+    check("GILTI elasticity: eps == 1 + 1/eta", float(ex["giltiReportedEps"]["value"]),
+          1 + 1 / float(ex["giltiReportedEta"]["value"]), 1e-5)
+    check("draft_extras tau_h post == theory_calibration", float(ex["giltiTauHPostPct"]["value"]),
+          float(calib["gTauHPostStatFive"]["value"]), 1e-6)
+
+    # 13. Headline ratio with the reconciliation ETR (draft 6 since 2026-12-19).
+    check("closureRatioRecon == beta_Share / |betaEtrSame|", float(ex["closureRatioRecon"]["value"]),
+          beta_share / abs(float(calib["betaEtrSame"]["value"])), 1e-3)
+    check("closureEtrRecon == case_study_samples All ETR", float(ex["closureEtrRecon"]["value"]),
+          float(cs["csAllEtr"]["value"]), 1e-5)
+
+    # 14. Cash versus book ETR (draft 6 since 2026-12-21): the book row is Table 7's ETR.
+    check("draft_extras bookEtrPooled == Table 7 beta_ETR", float(ex["bookEtrPooled"]["value"]), beta_etr, 1e-5)
+
     if failures:
         print(f"Input consistency: {len(failures)} of {checks_run} checks FAILED\n")
         for f in failures:

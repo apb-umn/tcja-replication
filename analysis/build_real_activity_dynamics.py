@@ -259,8 +259,11 @@ def build_intl_pre(long_df, win_ch=WIN_CH):
     pre_any = any_obs[any_obs.index.get_level_values('recon_year').isin(PRE_YEARS)]
     elig = pre_any.groupby('gvkey').size()
     elig = elig[elig >= 2].index
-    pre_intl = (intl_fy[intl_fy.index.get_level_values('recon_year').isin(PRE_YEARS)
-                        & intl_fy.index.get_level_values('gvkey').isin(elig)]
+    # Exposure construction A (2026-11-29): a year with reconciliation rows but no
+    # International line counts as zero. Before, such years were skipped (construction B).
+    intl_fy_a = intl_fy.reindex(any_obs.index, fill_value=0.0)
+    pre_intl = (intl_fy_a[intl_fy_a.index.get_level_values('recon_year').isin(PRE_YEARS)
+                        & intl_fy_a.index.get_level_values('gvkey').isin(elig)]
                 .groupby('gvkey').mean())
     intl_pre = pd.Series(0.0, index=elig, name='intl_pre')
     intl_pre.update(pre_intl)

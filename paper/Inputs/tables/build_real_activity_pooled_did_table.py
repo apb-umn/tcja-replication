@@ -180,10 +180,13 @@ def build_current_counts() -> dict[str, dict[str, int]]:
     elig = pre_any.groupby("gvkey").size()
     elig = elig[elig >= 2].index
 
+    # Exposure construction A (2026-11-29): a year with reconciliation rows but no
+    # International line counts as zero. Before, such years were skipped (construction B).
+    intl_fy_a = intl_fy.reindex(any_obs.index, fill_value=0.0)
     pre_intl = (
-        intl_fy[
-            intl_fy.index.get_level_values("recon_year").isin(PRE_YEARS)
-            & intl_fy.index.get_level_values("gvkey").isin(elig)
+        intl_fy_a[
+            intl_fy_a.index.get_level_values("recon_year").isin(PRE_YEARS)
+            & intl_fy_a.index.get_level_values("gvkey").isin(elig)
         ]
         .groupby("gvkey")
         .mean()

@@ -2,7 +2,7 @@
 
 **Foreign Tax Advantages after the U.S. Tax Reform of 2017**
 Anmol Bhandari (University of Minnesota) and Ellen R. McGrattan (University of Minnesota)
-Draft of September 2026 (`paper/tcja_draft5.tex`).
+Draft 6, December 2026 (`paper/tcja_draft6.tex`).
 
 This package rebuilds every table, figure and in-text number of the paper from
 a firm-year panel of effective-tax-rate (ETR) reconciliations extracted from
@@ -22,8 +22,9 @@ the paper and compiles the PDF.
 | Reconciliation panel, 227,835 filing-year rows (1998–2024) | **Yes** (`data/tax_reconciliation_panel_shareable.csv`) | All reconciliation, extraction and SEC-metadata columns populated. |
 | Compustat Fundamentals Annual variables (36 data items) | **Names only** | Blank columns; refilled by `merge_compustat.py` from your WRDS extract. |
 | Compustat Segments (foreign revenue share; capital location) | **No** | Optional input. Without it, the authors' aggregate results are substituted for those two blocks (two in-text counts, Table B.2 row 4, the capital-location sentences). |
-| Exhibit 21 subsidiary lists (WRDS SEC Analytics) | **No** | Optional input. Without it, Table B.2 rows 5–7 (subsidiary-network predictors) are left blank. |
-| Analysis: cleaning, category mapping, event studies, difference-in-differences, windfall, heterogeneity, Section 4 inversion | **Yes** | 27 Python scripts in `analysis/`, 1 Julia script in `paper/section4/code/`. |
+| Exhibit 21 subsidiary lists (WRDS SEC Analytics) | **No** | Optional input. Without it, Table B.2 rows 5–7 (subsidiary-network predictors) are left blank, and the double-Irish exclusions of Section 3.3 use the authors' aggregate results. |
+| GILTI reported outside its own line (10-K text) and IRS country-by-country tables | **Precomputed** | One row of Table B.5 and the haven tax rate in Section 4.2; see §4.4. |
+| Analysis: cleaning, category mapping, event studies, difference-in-differences, windfall, heterogeneity, Section 4 inversion | **Yes** | 35 Python scripts in `analysis/`, 1 Julia script in `paper/section4/code/`. |
 | Paper inputs (every number in the draft is read from a CSV through `datatool`) | **Yes** | Built by the scripts in `paper/Inputs/`. |
 | Appendix A pipeline counts (Tables A.1–A.5, coverage by year, Table 3) | **Precomputed** | These summarize the extraction funnel over the full SEC/Compustat universe. Shipped in `data/precomputed/`. |
 | PDF | **Yes** | `pdflatex` + `bibtex`. |
@@ -47,14 +48,14 @@ tcja_replication/
 │   ├── codebook_tax_reconciliation_panel.csv    one line per column: source, populated?, description
 │   ├── original/README.md                       what to download from WRDS and where to put it
 │   └── precomputed/                             extraction-stage summaries and fallbacks for optional inputs (see §4.4)
-├── analysis/                       27 Python scripts (the analysis layer) incl. sic_industry.py
+├── analysis/                       35 Python scripts (the analysis layer) incl. sic_industry.py
 ├── paper/
-│   ├── tcja_draft5.tex, tcja_refs.bib, jpe.bst
+│   ├── tcja_draft6.tex, tcja_refs.bib, jpe.bst
 │   ├── Inputs/                     builders of the datatool CSVs (+ 2 frozen CSVs, see §4.4)
-│   └── section4/code/theory_calibration.jl      Table 9 (Julia)
+│   └── section4/code/theory_calibration.jl      Tables 9 and 10 (Julia)
 ├── reference/
 │   ├── clean_rebuild/              paper/Inputs + PDF as produced by THIS package on the authors' machine
-│   └── nber_draft/                 paper/Inputs + PDF as sent to NBER (differs in two sentences, see §6)
+│   └── nber_draft/                 paper/Inputs + PDF as sent to NBER (an earlier draft, see §6)
 └── tools/make_shareable_panel.py   how the shareable CSV was made from the authors' panel (for transparency)
 ```
 
@@ -71,7 +72,7 @@ their own position. Do not move files between folders.
   ```
   pip install "pandas>=2.2,<3" "numpy>=2,<3" scipy statsmodels matplotlib
   ```
-* **Julia 1.12** (standard library only; no packages). Used for Table 9.
+* **Julia 1.12** (standard library only; no packages). Used for Tables 9 and 10.
 * **LaTeX** (TeX Live 2024): `datatool`, `pgfplots`, `pgfplotstable`, `siunitx`, `booktabs`, `threeparttable`,
   `natbib`, `hyperref`, `tikz`, `placeins`, `chngcntr`, `sectsty`, `setspace`, `comment`, `etoolbox`.
   Optional: without `pdflatex` the run stops after building `paper/Inputs`.
@@ -214,13 +215,17 @@ are shipped as produced by the authors:
 | `capital_location_summary.json`, `capital_location_event_study.csv` | Fallback for §4.3 (no Segments) | `analysis/capex_location_test.py` on Compustat Segments |
 | `geo_revenue_share_tcja_regression_summary.json`, `tbl_geo_revenue_share.tex` | Fallback for §4.3 (no Segments) | `analysis/build_geo_revenue_share_outcomes.py` on Compustat Segments |
 | `profit_shifting_deep_dive_{alt_outcome_main,alt_outcome_interactions,tax_wedge_interactions,country_interactions}.csv` | Fallback for §4.3 (slide-only keys) | `analysis/analyze_profit_shifting_deep_dive.py` on both optional inputs |
+| `case_study_samples.csv` | Fallback for §4.3 (no Exhibit 21): the rows of Section 3.3 without double-Irish firms | `paper/Inputs/tables/build_case_study_samples.py` |
+| `cszz_reconciliation.csv` | Fallback for Table B.4, Panel A (no Segments, or no `fatp`/`fatb`) | `analysis/cszz_reconciliation.py` |
+| `gilti_drop_netters.csv` | Table B.5, last row (firms that report GILTI within other lines dropped) | the authors' extraction of GILTI from 10-K text and XBRL (not in package) |
+| `cbcr_havens.csv` | haven tax rate in Section 4.2 | `analysis/build_cbcr_havens.py` on the public IRS country-by-country tables (Table 1A/1B, tax years 2016-2023); included for reference, not run |
 | `paper/Inputs/tables/reconciliation_extraction_headlines.csv`, `reconciliation_coverage_time_headlines.csv` | 4 in-text numbers in Section 2.2 (123,835; 82,853; 8.3%; 79.5%) | frozen in June 2026; equal to the live `pipelinecounts.csv` / `coverage_by_year.csv` values |
 
 `run_all.sh` copies them to where the scripts expect them (step 2).
 
 ### 4.5 Reference outputs (`reference/`)
 
-* `reference/clean_rebuild/paper_inputs/`: the 70 CSV/JSON files under
+* `reference/clean_rebuild/paper_inputs/`: the 78 CSV/JSON files under
   `paper/Inputs` exactly as this package produces them, plus the compiled PDF.
   `compare_to_reference.py` diffs against this by default; with the authors'
   Compustat extract every file the draft loads comes out **identical**.
@@ -258,21 +263,27 @@ bash run_all.sh                 # or: PYTHON=... JULIA=... bash run_all.sh
 | 3.13 | `build_investment_elasticity.py` | deferred-tax windfall first stage and NI response (§3.2.4) | `tables/investment/*.tex`, `windfall_summary.json` |
 | 3.14 | `build_firststage_event_studies.py` | international and ETR event studies (Figure 3a-b, Table 7) | (consumed by 4.3) |
 | 3.15 | `build_robustness_ladder.py` | channel-clip robustness | `output/robustness/channel_clip_*` |
-| 3.16 | `cash_etr_passthrough.py` | cash-tax pass-through (slides) | `output/cash_etr_passthrough_summary.json` |
+| 3.16 | `cash_etr_passthrough.py` | cash-tax pass-through (§3.2.1) | `paper/Inputs/tables/cash_etr_{pooled,event_study}.csv` |
 | 3.17–3.19 | `build_pre_tcja_placebo_windows.py`, `build_post_window_variants.py`, `build_real_activity_post_window_variants.py` | placebo and post-window variants (Table 7 rows) | `output/robustness/*` |
 | 3.20 | `build_real_activity_robustness.py` | real-activity robustness (reads your raw Compustat file) | `output/real_activity_robustness_summary.json` |
 | 3.21 | `build_windfall_foreign_exposure_integration.py` | windfall-control robustness (§3.2.4) | `output/robustness/windfall_*` |
+| 3.22–3.23 | `foreign_share_drift.py`, `foreign_share_pretrend.py` (import `identification_checks.py`) | earlier exposure, instrumented estimates, placebo reforms, pre-trend (Table B.3, §3.2.2) | `output/foreign_share_{drift,pretrend}.csv` |
+| 3.24 | `real_activity_event_years.py` | year-by-year real activity (§3.2.3) | `paper/Inputs/tables/real_activity_event_years.csv` |
+| 3.25 | `cszz_reconciliation.py` | user-cost exposures (Table B.4, Panel A; needs Segments and `fatp`, `fatb`, else fallback) | `output/cszz_reconciliation.csv` |
+| 3.26 | `build_gilti_elasticity.py` | GILTI regressions and implied elasticity (§4.2, Table B.5) | `output/gilti_elasticity.csv` |
+| 3.27 | `build_draft_robustness_inputs.py` | collects 3.25, 3.26 and Table B.4, Panel B | `paper/Inputs/slides_long/slides_long.csv` |
 | 4.1 | `analysis/build_slide_data.py` | headline regression numbers, sample sizes, worked example | `data/analysis/output/slide_data/*.csv` |
 | 4.2 | `paper/Inputs/sync_slide_data.sh` | copies 4 slide-data CSVs into `paper/Inputs/slide_data/` | |
 | 4.3 | `paper/Inputs/build_inputs_from_external.py` | Figures 1–3, Tables 3, 4, 5, B.1, coverage by year | `paper/Inputs/{decomp_tikz,decomp_ind_new_tikz,first_*_tikz,coverage_time_tikz,tables/*}` |
 | 4.4 | `identification_tikz/build_identification_tikz_data.py` | Table 6 | `paper/Inputs/identification_tikz/` |
 | 4.5 | `tables/build_*.py` (11 scripts) | Tables 7, 8, B.2; balance-sheet, capital-location, windfall, case-study and headline CSVs | `paper/Inputs/tables/*.csv` |
 | 4.6 | `analysis/build_section4_same_sample.py` | same-sample DiD and 999 firm-bootstrap draws for Section 4 | `paper/Inputs/tables/section4_{same_sample,bootstrap_draws}.csv` |
-| 4.7 | `paper/section4/code/theory_calibration.jl` (Julia, run from `paper/`) | inversion of the model: ψ, τ_f, shifted shares, CIs (Table 9, §4 text) | `paper/Inputs/tables/theory_calibration.csv`, `theory_grid.csv` |
+| 4.7 | `paper/section4/code/theory_calibration.jl` (Julia, run from `paper/`) | inversion of the model: ψ, τ_f, shifted shares, CIs for ε = 2, 3, 4 (Tables 9–10, §4 text) | `paper/Inputs/tables/theory_calibration.csv`, `theory_grid.csv`, `theory_grid_eps.csv` |
+| 4.7b | `tables/build_{section4_bootstrap,pillar_two,mean_reversion}_table.py`, `build_case_study_samples.py`, `build_draft_extras.py` | bootstrap standard errors, minimum tax, Table B.3, §3.3 exclusions, Tables B.4–B.5 and in-text numbers | `paper/Inputs/tables/{section4_bootstrap_se,pillar_two,mean_reversion,case_study_samples,draft_extras}.csv` |
 | 4.8 | `analysis/build_category_diagnostics.py` | Appendix A category table | `paper/Inputs/tables/category_diagnostics.csv` |
-| 4.9 | `paper/Inputs/check_inputs_consistency.py` | 9 cross-file checks (e.g. channel betas sum to β_ETR) | exits non-zero on failure |
-| 5 | `pdflatex`, `bibtex` | compiles `paper/tcja_draft5.pdf` | |
-| 6 | `compare_to_reference.py` | cell-by-cell diff of the 46 files the draft loads | |
+| 4.9 | `paper/Inputs/check_inputs_consistency.py` | 99 cross-file checks (e.g. channel betas sum to β_ETR) | exits non-zero on failure |
+| 5 | `pdflatex`, `bibtex` | compiles `paper/tcja_draft6.pdf` | |
+| 6 | `compare_to_reference.py` | cell-by-cell diff of the files the draft loads | |
 
 Run `bash run_all.sh --no-pdf` to stop after step 4. To re-run a single step,
 call the script from the package root (steps 4.3–4.5 and 4.9 from
@@ -295,8 +306,11 @@ sample screen that drops financial firms) is the single function in
 | Table 7 | `tables/pooled_did_results_table.csv` | 4.5 from 3.6 + 3.11 |
 | Table 8 | `tables/real_activity_log_table.csv` | 4.5 from 3.3 |
 | §3.2.4 windfall θ = 0.485, control robustness | `tables/windfall_ni_headline.csv`, `windfall_control_table.csv` | 4.5 from 3.4, 3.14 |
-| §3.3 case studies | `tables/case_study_table.csv`, `case_study_litigation.csv` | 4.5 |
-| Table 9, §4 ranges and CIs | `tables/theory_calibration.csv` | 4.7 from 4.6 |
+| §3.3 case studies | `tables/case_study_table.csv`, `case_study_samples.csv` | 4.5, 4.7b |
+| Tables 9 and 10, §4 | `tables/theory_calibration.csv`, `section4_bootstrap_se.csv` | 4.7, 4.7b from 4.6 |
+| §5 minimum tax | `tables/pillar_two.csv` | 4.7b |
+| Table B.3, §3.2 pre-trend and placebo numbers | `tables/mean_reversion.csv` | 4.7b from 3.22–3.23 |
+| Tables B.4 and B.5, cash taxes, headline ratio, GILTI numbers in §4.2 | `tables/draft_extras.csv` | 4.7b from 3.16, 3.27 |
 | Tables A.1–A.5 | `slide_data/pipelinecounts.csv`, `tables/appendix_reconciliation.csv`, `category_diagnostics.csv` | precomputed, 4.8 |
 | Table B.1 | `tables/channel_did_table.csv` | 4.3 |
 | Table B.2 | `tables/heterogeneity_gamma.csv` | 4.5 from 3.10 (rows 4–7 need the optional inputs) |
@@ -304,56 +318,58 @@ sample screen that drops financial firms) is the single function in
 
 ---
 
-## 6. Known differences from the NBER PDF
+## 6. Changes since the NBER draft
 
-`reference/nber_draft/` is what was submitted. A clean rebuild
-(`reference/clean_rebuild/`, and what you will get) differs in two printed
-sentences and in some inputs the paper does not print:
+The first release of this package (October 2026) reproduced draft 5, the version sent
+to NBER in September 2026; it remains in the git history. This release reproduces
+draft 6. `reference/nber_draft/` still holds the inputs and PDF of the NBER version.
 
-1. **§3.2.4, the windfall-control robustness sentence.** The NBER draft prints
-   "0.760 (0.172) without the windfall control and 0.760 (0.173) with it"; the
-   rebuild gives 0.749 (0.157) and 0.750 (0.158). The submitted numbers came
-   from an intermediate file written before the September 5, 2026 change that
-   keeps 2016 in the pooled DiD; re-running the windfall script with 2016
-   excluded again reproduces that file exactly. The conclusion ("essentially
-   unchanged") is the same, and the rebuild is the correct one.
-2. **Section 4, the pre-TCJA shifted-share range.** The NBER draft used a
-   post-TCJA macro as the upper bound and printed "25 to 11"; the corrected
-   `paper/tcja_draft5.tex` uses `\GShiftedPreStatZero` and prints "25 to 28".
-3. `tables/theory_calibration.csv`: five auxiliary keys (`betaPpeShare*`,
-   `betaLogRd`) differ; none is printed in the paper.
-4. `slide_data/samplesanddescriptive.csv` has one extra key
-   (`passthroughLeakagePct`), defined but not printed.
-5. `slide_data/cashandcapital.csv` (slides only): the cash-ETR pass-through
-   block is refreshed.
-6. `slide_data/samplesanddescriptive.csv` (slides only): five keys
-   (`balanceRuleBeta*`, `incomeLocPerPp*`) change because two robustness
-   files (`balance_ge1_ge1_comparison.csv`, `ratio_sum_treatment_diagnostics.csv`)
-   dated July 2026 in the authors' repository are regenerated here on the
-   current panel. The paper does not print them.
+1. **Pre-TCJA exposure.** Exposure is the 2013-2016 average of the international line of
+   the reconciliation. Years in which a firm has a reconciliation table but no
+   international line now count as zero in every script. Before, the scripts behind the
+   foreign profit share, the real-activity and balance-sheet tables, the heterogeneity
+   table and Section 4 skipped those years. 109 of 1,307 firms are affected.
+2. **Headline ratio.** Points of foreign profit share per point of effective tax rate now
+   use the reconciliation ETR, as the rest of the paper does.
 
-Items 1 and 3–6 all have the same cause: on September 5, 2026 the pooled-DiD
-sample gained 2016 and the real-activity post window became 2019–2022, and
-several scripts that import those definitions were not re-run. The authors'
-repository was brought up to date on October 23, 2026, so its `paper/Inputs`
-now matches `reference/clean_rebuild/` exactly.
+   | | NBER draft | Draft 6 |
+   |---|---|---|
+   | Foreign profit share | 0.750 (0.157) | 0.778 (0.159) |
+   | International contribution, 876-firm sample | -0.722 | -0.740 |
+   | Headline ratio | 1.32 | 1.30 |
+   | Log sales | 0.609 (0.396) | 0.758 (0.388) |
+   | Foreign sales share (Table 7) | 0.060 (0.088) | 0.037 (0.082) |
+   | Windfall, capital expenditures (Section 3.2.4) | -0.012 | -0.049 (0.030) |
+   | Windfall, R&D (Section 3.2.4) | -0.056 | -0.054 (0.156) |
+
+   The last three rows were typed values in `analysis/build_slide_data.py`, used without
+   warning when a pattern search on the regression tables failed. The script now reads the
+   regression output and stops with an error if it cannot.
+
+3. **New results:** earlier exposure and placebo reforms (Table B.3), case-study
+   exclusions on the 876-firm sample (Section 3.3), cash taxes (Section 3.2.1), user-cost
+   checks (Table B.4), the GILTI regressions that set the elasticity (Section 4.2,
+   Table B.5), bootstrap standard errors and sensitivity (Tables 9 and 10), and the 15
+   percent minimum tax (Section 5).
 
 What to expect from `compare_to_reference.py` (against `clean_rebuild`):
-* with `compustat_data.csv`, `compustat_segments.csv` and the Exhibit 21 files from
-  the same WRDS vintage: **44 of 44 files identical**;
-* with `compustat_data.csv` only: 42 identical; `tables/heterogeneity_gamma.csv`
-  (rows 4–7 blank) and `slide_data/cashandcapital.csv` (blank slide-only keys)
-  differ as described in §4.3. The compiled PDF then differs from the full-data
-  PDF only in the blank rows of Table B.2 and in the Appendix B sentence that
-  quotes the two subsidiary coefficients (it prints empty parentheses).
+
+* **All inputs (Compustat, Segments, Exhibit 21), April 2026 vintage:** 48 of 48 files
+  identical.
+* **Only `compustat_data.csv`:** 46 identical, 2 with blanks. Table B.2 (`heterogeneity_gamma.csv`)
+  is blank in rows 4-7, and `cashandcapital.csv` is blank in three cells that
+  only slides use. Results based on Segments (the foreign sales share, capital location, the
+  user-cost exposures) and on Exhibit 21 (the Irish rows of the case-study exclusions) come from
+  the aggregates in `data/precomputed/`.
+* In both cases the 99 consistency checks pass.
 
 ---
 
 ## 7. Modifications made for this package
 
 The analysis and paper scripts are copied verbatim from the authors'
-repository (`github.com/apb-umn/TaxReconciliation`, commit `f67633e1`,
-2026-09-18). Every edit is marked `# [replication package]` and only adds a
+repository (`github.com/apb-umn/TaxReconciliation`, commit `f9f23eda`,
+2026-12-22). Every edit is marked `# [replication package]` and only adds a
 fallback for a file that is not in the package; with all inputs present the
 code paths are the originals.
 
@@ -365,6 +381,9 @@ code paths are the originals.
 | `analysis/cash_etr_passthrough.py` | reads `comp_txpd` from the base panel when the canonical panel (`tax_reconciliation_panel_v4.csv`, not shipped) is absent. Slide A.31 only. |
 | `analysis/build_subsidiary_footprint.py` | output directory set to `data/analysis/output/` (the original wrote to `analysis/output/` and the file was moved by hand). |
 | `analysis/build_etr_figures.py`, `analysis/build_investment_elasticity.py` | validation printout only: the reference values printed next to each statistic are now the authors' run of this package (the original "expected" values predated the current panel and flagged spurious mismatches). No output file changes. |
+| `analysis/build_draft_robustness_inputs.py` | new: collects the robustness estimates the paper uses (the authors' repository does this inside a longer slide script). |
+| `analysis/build_gilti_elasticity.py` | the tangible-asset correction, which the paper does not print, is skipped without Segments. |
+| `paper/Inputs/tables/build_case_study_samples.py` | without Exhibit 21, the rows that need it come from `data/precomputed/`. |
 
 One script of the original build is not run because it needs the
 extraction-stage files: `paper/Inputs/tables/build_appendix_reconciliation.py`

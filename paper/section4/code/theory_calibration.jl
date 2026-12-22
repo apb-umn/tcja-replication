@@ -15,6 +15,7 @@
 #         <INPUTS>/tables/theory_grid.csv                 one row per (tau_h, case) for Table A.2;
 #             cases: none, statutory, and (at the text's tau_h) fdii-none / fdii-statutory,
 #             where re-booked rent comes home at the 13.125 percent FDII rate
+#         <INPUTS>/tables/theory_grid_eps.csv             the same grid (without the fdii cases) for eps = 2, 3, 4
 #
 # Model (Section 4.3):
 #     beta_intl  = -[(1-theta_o)(1-psi) + (1-theta_h^2) psi]
@@ -27,6 +28,11 @@
 #     psi     = beta_share * omega_h / (1 - theta_h)
 #     theta_o = 1 - [|beta_intl| - (1 - theta_h^2) psi] / (1 - psi)
 #     tau_f   = (0.21 - 0.35 theta_o) / (1 - theta_o)     operating rate implied by theta_o
+# General concealment cost C(S) ~ S^eps (added 2026-12-02; eps = 2 is the quadratic above):
+#     q = theta_h^eta, eta = 1/(eps-1), replaces theta_h as S_post/S_pre, and theta_h*q replaces theta_h^2.
+#     Keys carry the suffix EpsTwo / EpsThree / EpsFour; the unsuffixed keys are the quadratic, unchanged.
+#     A cell with no solution (psi >= 1, or no profit left for real foreign operations) is written NA;
+#     the fraction returned, 1 - q, depends on tax rates and eps only and is always reported.
 # Worked example: a firm with exposure -10 points, at each end of the theta_h range.
 # Usage:  julia theory_calibration.jl [INPUTS_DIR]     (default: Inputs).  No package dependencies.
 
@@ -70,6 +76,20 @@ function invert(beta_share, beta_intl_abs, omega_h, th)
     tau_f   = (TAU_D_POST - TAU_D_PRE * theta_o) / (1 - theta_o)
     return psi, theta_o, tau_f
 end
+
+const EPS_CASES = (("Two", 2.0), ("Three", 3.0), ("Four", 4.0))
+
+# psi, tau_f, pre and post shifted shares, q, ok, x -- for C(S) ~ S^eps
+function solve_eps(beta_share, beta_intl_abs, omega_h, th, eps)
+    q = th ^ (1.0 / (eps - 1.0))
+    psi = beta_share * omega_h / (1 - q)
+    x = beta_intl_abs - (1 - th * q) * psi          # closure left for operating profit
+    dtau = TAU_D_PRE - TAU_D_POST
+    tau_f = TAU_D_PRE - dtau * (1 - psi) / x
+    s, so = psi / omega_h, x / dtau
+    return psi, tau_f, s / (s + so), q * s / (q * s + so), q, (psi < 1 && x > 0), x
+end
+fmt(v::Float64) = isnan(v) ? "NA" : @sprintf("%.6f", v)
 
 function example!(out, prefix, beta_share, beta_intl_abs, beta_etr_abs, omega_h, th)
     psi, theta_o, tau_f = invert(beta_share, beta_intl_abs, omega_h, th)
@@ -213,6 +233,54 @@ function main()
         end
     end
 
+    # general curvature: the epsilon-dependent quantities for eps = 2, 3, 4
+    draws = Tuple{Float64,Float64}[]
+    if isfile(bs_path)
+        lines = filter(l -> !isempty(strip(l)), readlines(bs_path))
+        hdr = String.(strip.(split(lines[1], ',')))
+        ib, sb = findfirst(==("beta_intl"), hdr), findfirst(==("beta_share"), hdr)
+        for l in lines[2:end]
+            c = split(l, ',')
+            push!(draws, (num(String(c[sb])), abs(num(String(c[ib])))))
+        end
+    end
+    qt(v, p) = sort(v)[clamp(round(Int, p * length(v)), 1, length(v))]
+    grid_eps = Any[]
+    for (name, eps) in EPS_CASES
+        sfx = "Eps" * name
+        for tau_h in TAU_H_GRID, case in ("none", "statutory")
+            th, wh = theta_h(tau_h, case), TAU_D_PRE - tau_h
+            psi, tau_f, pre, post, q, ok, _ = solve_eps(beta_share, beta_intl, wh, th, eps)
+            tag = (case == "none" ? "NoGilti" : "Stat") *
+                  Dict(0 => "Zero", 5 => "Five", 10 => "Ten")[Int(round(100 * tau_h))] * sfx
+            v = ok ? (tau_f, psi, pre, post) : (NaN, NaN, NaN, NaN)
+            append!(out, ["gTauF" * tag => 100 * v[1], "gPsi" * tag => 100 * v[2], "gShiftedPre" * tag => 100 * v[3],
+                          "gShiftedPost" * tag => 100 * v[4], "gRebooked" * tag => 100 * (1 - q)])
+            tau_h_post = case == "none" ? tau_h : tau_h + max(0.0, GILTI_RATE - CREDIT * tau_h)
+            push!(grid_eps, (eps, tau_h, case, tau_h_post, th, q, v[2], v[1], v[3], v[4], 1 - q))
+        end
+        for (label, th) in (("Stat", th_stat), ("NoGilti", th_none))
+            psi, tau_f, pre, post, q, ok, _ = solve_eps(beta_share, beta_intl, omega_h, th, eps)
+            push!(out, "rentRebooked" * label * "Pct" * sfx => 100 * (1 - q))
+            if !isempty(draws)
+                sol = [solve_eps(bs, bi, omega_h, th, eps) for (bs, bi) in draws]
+                # psi is defined in every draw; tau_f and the shares only if x > 0 in every draw
+                keep_psi, keep = ok, ok && all(r[7] > 0 for r in sol)
+                for (key, j, use) in (("psiCi", 1, keep_psi), ("tauFCi", 2, keep), ("shiftedPreCi", 3, keep), ("shiftedPostCi", 4, keep))
+                    vals = Float64[r[j] for r in sol]
+                    append!(out, [key * "Lo" * label * "Pct" * sfx => (use ? 100 * qt(vals, 0.025) : NaN),
+                                  key * "Hi" * label * "Pct" * sfx => (use ? 100 * qt(vals, 0.975) : NaN)])
+                end
+                push!(out, "noSolutionDraws" * label * "Pct" * sfx => 100 * count(r -> !r[6], sol) / length(sol))
+            end
+        end
+        for (label, case) in (("FdiiNoGilti", "fdii-none"), ("FdiiStat", "fdii-statutory"))
+            psi, tau_f, pre, post, q, ok, _ = solve_eps(beta_share, beta_intl, omega_h, theta_h(TAU_H, case), eps)
+            append!(out, ["psiInv" * label * "Pct" * sfx => (ok ? 100 * psi : NaN),
+                          "tauFImplied" * label * "Pct" * sfx => (ok ? 100 * tau_f : NaN)])
+        end
+    end
+
     # Hall-Jorgenson check
     hj(tau, z) = (1 - tau * z) / (1 - tau)
     rise = 100 * (hj(ETR_HI, Z_PARTIAL) / hj(ETR_LO, Z_PARTIAL) - 1)
@@ -223,7 +291,7 @@ function main()
     open(joinpath(INPUTS, "tables", "theory_calibration.csv"), "w") do io
         println(io, "key,value")
         for (k, v) in out
-            @printf(io, "%s,%.6f\n", k, v)
+            println(io, k, ",", fmt(v))
         end
     end
     open(joinpath(INPUTS, "tables", "theory_grid.csv"), "w") do io
@@ -234,7 +302,13 @@ function main()
                     g.theta_o, g.tau_f, g.shifted_pre, g.shifted_post, g.rebooked)
         end
     end
-    println("wrote theory_calibration.csv (", length(out), " keys) and theory_grid.csv (", length(grid), " rows)")
+    open(joinpath(INPUTS, "tables", "theory_grid_eps.csv"), "w") do io
+        println(io, "eps,tau_h,gilti_case,tau_h_post,gap_ratio,q,psi,tau_f,shifted_pre,shifted_post,rebooked")
+        for r in grid_eps
+            println(io, join([v isa String ? v : fmt(v) for v in r], ","))
+        end
+    end
+    println("wrote theory_calibration.csv (", length(out), " keys), theory_grid.csv (", length(grid), " rows) and theory_grid_eps.csv (", length(grid_eps), " rows)")
 end
 
 main()

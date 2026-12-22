@@ -3,19 +3,19 @@
 
     python3 compare_to_reference.py [--ref reference/clean_rebuild/paper_inputs]
 
-Every CSV that tcja_draft5.tex loads is compared cell by cell (numeric cells
+Every CSV that tcja_draft6.tex loads is compared cell by cell (numeric cells
 with relative tolerance 1e-6). 'clean_rebuild' is what this package produced on
-the authors' machine; 'nber_draft' is the set behind the PDF sent to NBER
-(see README, section 6, for the known differences between the two).
+the authors' machine (see README, section 6, for the changes since the NBER draft).
 """
 import argparse, re, os, pandas as pd, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("--ref", default="reference/clean_rebuild/paper_inputs"); a = ap.parse_args()
-tex = open("paper/tcja_draft5.tex").read(); pre = tex[: tex.index("\\begin{document}")]
+tex = open("paper/tcja_draft6.tex").read(); pre = tex[: tex.index("\\begin{document}")]
 live = sorted(set(re.findall(r"\\DTLloaddb\{\w+\}\{\\Inputs/([^}]+)\}", pre)) | set(re.findall(r"\\pgfplotstableread(?:\[[^]]*\])?\{\\Inputs/([^}]+)\}", tex)))
 tally = {}
 for f in live:
     mine, ref = os.path.join("paper/Inputs", f), os.path.join(a.ref, f)
     if not os.path.exists(mine): print(f"MISSING   {f}"); tally["MISSING"] = tally.get("MISSING", 0) + 1; continue
+    if not os.path.exists(ref): print(f"NO REF    {f}"); tally["NO REF"] = tally.get("NO REF", 0) + 1; continue
     A = pd.read_csv(ref, dtype=str, keep_default_na=False); B = pd.read_csv(mine, dtype=str, keep_default_na=False)
     if A.shape != B.shape or list(A.columns) != list(B.columns):
         print(f"SHAPE     {f}: reference {A.shape} vs yours {B.shape}"); tally["SHAPE"] = tally.get("SHAPE", 0) + 1; continue
