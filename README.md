@@ -425,7 +425,8 @@ extraction-stage files: `paper/Inputs/tables/build_appendix_reconciliation.py`
   they import siblings by relative path.
 * *pandas 3 errors*: install pandas 2.x.
 * *Table B.2 rows 4–7 are blank / "NOTE: ... not present"*: expected without the
-  optional Segments and Exhibit 21 files (§4.3).
+  optional Segments and Exhibit 21 files (§4.3). The sentence in Appendix B.2 that
+  quotes two of those estimates then prints empty parentheses.
 * *`build_subsidiary_footprint.py` picks up the wrong files*: it receives every
   `data/original/subsidiaries*.csv`; keep only Exhibit 21 exports under that name.
 * *`! LaTeX Error: File 'datatool.sty' not found`*: install the packages listed
