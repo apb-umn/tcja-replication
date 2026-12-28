@@ -217,6 +217,7 @@ are shipped as produced by the authors:
 | `profit_shifting_deep_dive_{alt_outcome_main,alt_outcome_interactions,tax_wedge_interactions,country_interactions}.csv` | Fallback for §4.3 (slide-only keys) | `analysis/analyze_profit_shifting_deep_dive.py` on both optional inputs |
 | `case_study_samples.csv` | Fallback for §4.3 (no Exhibit 21): the rows of Section 3.3 without double-Irish firms | `paper/Inputs/tables/build_case_study_samples.py` |
 | `cszz_reconciliation.csv` | Fallback for Table B.4, Panel A (no Segments, or no `fatp`/`fatb`) | `analysis/cszz_reconciliation.py` |
+| `cszz_reconciliation_robust.csv` | Fallback for the GILTI-exposure estimates quoted under Table B.4 (no Segments, no `fatp`/`fatb`, or no Exhibit 21) | `analysis/cszz_reconciliation_robust.py` |
 | `gilti_drop_netters.csv` | Table B.5, last row (firms that report GILTI within other lines dropped) | the authors' extraction of GILTI from 10-K text and XBRL (not in package) |
 | `cbcr_havens.csv` | haven tax rate in Section 4.2 | `analysis/build_cbcr_havens.py` on the public IRS country-by-country tables (Table 1A/1B, tax years 2016-2023); included for reference, not run |
 | `paper/Inputs/tables/reconciliation_extraction_headlines.csv`, `reconciliation_coverage_time_headlines.csv` | 4 in-text numbers in Section 2.2 (123,835; 82,853; 8.3%; 79.5%) | frozen in June 2026; equal to the live `pipelinecounts.csv` / `coverage_by_year.csv` values |
@@ -225,7 +226,7 @@ are shipped as produced by the authors:
 
 ### 4.5 Reference outputs (`reference/`)
 
-* `reference/clean_rebuild/paper_inputs/`: the 78 CSV/JSON files under
+* `reference/clean_rebuild/paper_inputs/`: the 79 CSV/JSON files under
   `paper/Inputs` exactly as this package produces them, plus the compiled PDF.
   `compare_to_reference.py` diffs against this by default; with the authors'
   Compustat extract every file the draft loads comes out **identical**.
@@ -270,6 +271,7 @@ bash run_all.sh                 # or: PYTHON=... JULIA=... bash run_all.sh
 | 3.22–3.23 | `foreign_share_drift.py`, `foreign_share_pretrend.py` (import `identification_checks.py`) | earlier exposure, instrumented estimates, placebo reforms, pre-trend (Table B.3, §3.2.2) | `output/foreign_share_{drift,pretrend}.csv` |
 | 3.24 | `real_activity_event_years.py` | year-by-year real activity (§3.2.3) | `paper/Inputs/tables/real_activity_event_years.csv` |
 | 3.25 | `cszz_reconciliation.py` | user-cost exposures (Table B.4, Panel A; needs Segments and `fatp`, `fatb`, else fallback) | `output/cszz_reconciliation.csv` |
+| 3.25b | `cszz_reconciliation_robust.py` | GILTI-exposure estimates on the larger sample, with finer industries and year by year (text under Table B.4; needs Segments, `fatp`, `fatb` and Exhibit 21, else fallback) | `output/cszz_reconciliation_robust.csv`, `paper/Inputs/tables/cszz_reconciliation_robust.csv` |
 | 3.26 | `build_gilti_elasticity.py` | GILTI regressions and implied elasticity (§4.2, Table B.5) | `output/gilti_elasticity.csv` |
 | 3.27 | `build_draft_robustness_inputs.py` | collects 3.25, 3.26 and Table B.4, Panel B | `paper/Inputs/slides_long/slides_long.csv` |
 | 4.1 | `analysis/build_slide_data.py` | headline regression numbers, sample sizes, worked example | `data/analysis/output/slide_data/*.csv` |
@@ -352,6 +354,20 @@ draft 6. `reference/nber_draft/` still holds the inputs and PDF of the NBER vers
    Table B.5), bootstrap standard errors and sensitivity (Tables 9 and 10), and the 15
    percent minimum tax (Section 5).
 
+4. **Revision of 2026-12-28.** The text of draft 6 was revised after a review of every
+   change since the NBER draft. Changes that move numbers or add inputs:
+   * VF Corporation replaces Timberland in the list of firms in published transfer-pricing
+     cases (the TBL Licensing opinion is VF's case), so 12 sample firms are dropped in that
+     check instead of 11. Without them the coefficients are -0.748, -0.619 and 0.786.
+   * The windfall coefficient for capital expenditures is now quoted on the larger sample
+     without the pre-period controls: -0.064 (0.030).
+   * New in-text numbers, all read from `paper/Inputs`: a bootstrap standard error for the
+     headline ratio, the interval for the elasticity, the plug-in calculation of the
+     shifted share (Section 4.2), the estimates without double-Irish firms (Section 4.3),
+     the break-even curvature for U.S. revenue (Section 5), and the GILTI-exposure
+     estimates under Table B.4 (step 3.25b, new).
+   * Table B.3 prints significance stars and the average of the instrumented placebos.
+
 What to expect from `compare_to_reference.py` (against `clean_rebuild`):
 
 * **All inputs (Compustat, Segments, Exhibit 21), April 2026 vintage:** 48 of 48 files
@@ -361,15 +377,15 @@ What to expect from `compare_to_reference.py` (against `clean_rebuild`):
   only slides use. Results based on Segments (the foreign sales share, capital location, the
   user-cost exposures) and on Exhibit 21 (the Irish rows of the case-study exclusions) come from
   the aggregates in `data/precomputed/`.
-* In both cases the 99 consistency checks pass.
+* In both cases the 107 consistency checks pass.
 
 ---
 
 ## 7. Modifications made for this package
 
 The analysis and paper scripts are copied verbatim from the authors'
-repository (`github.com/apb-umn/TaxReconciliation`, commit `f9f23eda`,
-2026-12-22). Every edit is marked `# [replication package]` and only adds a
+repository (`github.com/apb-umn/TaxReconciliation`, commit `c75ea5a9`,
+2026-12-28). Every edit is marked `# [replication package]` and only adds a
 fallback for a file that is not in the package; with all inputs present the
 code paths are the originals.
 

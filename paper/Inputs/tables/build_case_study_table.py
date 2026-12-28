@@ -49,9 +49,12 @@ LITIGANTS = {
     2285: "Boeing", 25279: "Boston Scientific", 3144: "Coca-Cola",
     8539: "Exelon", 31166: "Guidant", 5606: "HP", 170617: "Meta",
     12141: "Microsoft", 8479: "PepsiCo", 9667: "Sherwin-Williams",
-    121142: "Skechers", 29264: "Talbots", 13554: "Timberland",
+    121142: "Skechers", 29264: "Talbots", 11060: "VF (Timberland)",
     29356: "Veritas", 11465: "Whirlpool", 22325: "Xilinx",
 }
+# VF replaced Timberland (gvkey 13554) on 2026-12-27: the opinion in the folder, TBL
+# Licensing (Tax Court, 2022), is VF's dispute over its 2011 acquisition of Timberland,
+# and Timberland's own identifier left Compustat in 2011, so the check never dropped VF.
 
 PRE = range(2013, 2017)
 POST = range(2019, 2023)

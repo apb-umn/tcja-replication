@@ -832,6 +832,13 @@ def emit_regression_headlines():
     e.add("windfallThetaCapexSe", "Windfall: SE", f"{capex_se:.3f}", "se")
     e.add("windfallThetaRd", "Windfall: θ on R&D/A (spec 3)", _round_sig(rd_coef, 3), "coef")
     e.add("windfallThetaRdSe", "Windfall: SE", f"{rd_se:.3f}", "se")
+    # Column (4), which the table labels "Strat. B": the same regression without the four
+    # pre-period controls. The controls are fixed within a firm, so firm effects absorb them;
+    # requiring them only drops firms with a missing control (1,298 against 1,392 firms for
+    # capex). Draft 6 quotes this capex estimate since 2026-12-27.
+    e.add("windfallThetaCapexWide", "Windfall: θ on capex/A, sample without controls (spec 4)",
+          _round_sig(coefs[3], 3), "coef")
+    e.add("windfallThetaCapexWideSe", "Windfall: SE", f"{ses[3]:.3f}", "se")
     e.add("windfallThetaTotalInv", "Windfall: θ on total inv/A (spec 3)", _round_sig(total_coef, 3), "coef")
     e.add("windfallThetaTotalInvSe", "Windfall: SE", f"{total_se:.3f}", "se")
 

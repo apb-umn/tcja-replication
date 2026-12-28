@@ -93,6 +93,13 @@ else
   cp data/precomputed/cszz_reconciliation.csv data/analysis/output/
   say "3.25 cszz_reconciliation.py SKIPPED (needs compustat_segments.csv and fatp, fatb in compustat_data.csv); using precomputed aggregate results"
 fi
+if [ $HAVE_SEG = 1 ] && [ $HAVE_FAT = 1 ] && [ $HAVE_SUB = 1 ]; then
+  run "3.25b cszz_reconciliation_robust.py (GILTI-exposure estimates quoted under Table B.4)" $PYTHON $A/cszz_reconciliation_robust.py
+else
+  cp data/precomputed/cszz_reconciliation_robust.csv data/analysis/output/
+  cp data/precomputed/cszz_reconciliation_robust.csv paper/Inputs/tables/
+  say "3.25b cszz_reconciliation_robust.py SKIPPED (needs compustat_segments.csv, fatp and fatb, and subsidiaries*.csv); using precomputed aggregate results"
+fi
 run "3.26 build_gilti_elasticity.py (GILTI regressions, Sec. 4.2; Table B.5)"           $PYTHON $A/build_gilti_elasticity.py
 run "3.27 build_draft_robustness_inputs.py (collects Tables B.4 and B.5)"               $PYTHON $A/build_draft_robustness_inputs.py
 

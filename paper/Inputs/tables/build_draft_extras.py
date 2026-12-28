@@ -23,6 +23,9 @@ Keys (digit-free, for LaTeX)
   Headline ratio with the reconciliation ETR (added 2026-12-19), on the 876-firm sample:
     closureEtrRecon     beta_ETR, reconciliation ETR (= betaEtrSame in theory_calibration.csv)
     closureRatioRecon   beta_Share / |closureEtrRecon|: points of foreign profit share per point of ETR
+    closureRatioReconSe, closureRatioReconLo, closureRatioReconHi   its bootstrap standard error and
+                        95% percentile interval, from the 999 firm-level draws in
+                        section4_bootstrap_draws.csv (added 2026-12-27)
     (profit_location_headlines.csv keeps the Compustat-ETR version, txt/pi, used by the deck: 1.33)
   User-cost appendix table (added 2026-12-21), log outcomes x 100 per point of exposure,
   <Out> = Capx, Rd, Sales, Emp; each with Se, Stars and Firms:
@@ -30,6 +33,21 @@ Keys (digit-free, for LaTeX)
     ucEquip<Out>, ucLoss<Out>, ucGilti<Out>   the user-cost exposures in the joint regression
     ucBase<Out>, ucSic<Out>, ucLong<Out>, ucLate<Out>   baseline, 3-digit SIC x year,
                                     post 2019-2024, post 2022-2024
+  GILTI-exposure estimates quoted under the user-cost table (added 2026-12-27), from
+  cszz_reconciliation_robust.csv (analysis/cszz_reconciliation_robust.py; the larger sample
+  without the equipment share; log outcome x 100), each with Se:
+    ucGiltiWideCapx, ucGiltiWideEmp         seven industry groups
+    ucGiltiWideSicCapx, ucGiltiWideSicEmp   3-digit SIC x year
+    ucGiltiEsCapxEleven, ucGiltiEsCapxThirteen   event study (reference 2016), 2011 and 2013
+    ucGiltiEsCapxPostMaxT   largest |t| among the 2017-2023 event-study coefficients
+    ucGiltiEsEmpFifteen (+Se), ucGiltiEsEmpPostMaxT   the same for employment (added 2026-12-28)
+    ucGiltiEsEmpPreMax, ucGiltiEsEmpPostMin   largest 2011-2015 and smallest 2017-2023 employment
+                            coefficient (the text says all negative before, all positive after)
+  Shifted-share formula, plug-in line in Section 4.2 (added 2026-12-27), baseline:
+    plugCutDom, plugGapPost, plugAddon   0.14, 0.095, 0.065
+    plugReturned   1 - rho_S;  plugNum, plugDen   numerator and denominator of eq:ShiftedShare
+    plugSharePrePct, plugSharePostPct   the shares the formula gives (checked against
+                                        theory_calibration.csv in check_inputs_consistency.py)
   GILTI table: gilti<V>Firms, gilti<V>BetaStars
   Book versus cash ETR (added 2026-12-21), from cash_etr_pooled.csv and cash_etr_event_study.csv
   (analysis/cash_etr_passthrough.py), cash ETR = 100 x txpd / pi:
@@ -73,7 +91,9 @@ def main() -> None:
         out += [(f"gilti{name}Beta", v(beta)), (f"gilti{name}BetaSe", v(beta, "se")),
                 (f"gilti{name}Stayed", 100 * (GAP_POST / GAP_PRE) ** e),
                 (f"gilti{name}Eta", e), (f"gilti{name}EtaLo", v(eta, "lo")), (f"gilti{name}EtaHi", v(eta, "hi")),
-                (f"gilti{name}Eps", 1 + 1 / e)]
+                (f"gilti{name}Eps", 1 + 1 / e),
+                # curvature at the ends of eta's 95% interval (a high eta is a low epsilon)
+                (f"gilti{name}EpsLo", 1 + 1 / v(eta, "hi")), (f"gilti{name}EpsHi", 1 + 1 / v(eta, "lo"))]
     out += [("giltiAddonPct", 100 * ADDON), ("giltiTauHPostPct", 100 * (TAU_H + ADDON)),
             ("giltiGapPrePct", 100 * GAP_PRE), ("giltiGapPostPct", 100 * GAP_POST)]
 
@@ -114,6 +134,46 @@ def main() -> None:
         text.append((f"gilti{name}BetaStars", stars(v(beta), v(beta, "se"))))
     out += [("closureEtrRecon", calib["betaEtrSame"]),
             ("closureRatioRecon", calib["betaShare"] / abs(calib["betaEtrSame"]))]
+    # Sampling uncertainty of the ratio: each draw re-estimates both coefficients on the same firms.
+    import statistics
+    ratios = sorted(float(r["beta_share"]) / abs(float(r["beta_etr"]))
+                    for r in csv.DictReader(open(TABLES / "section4_bootstrap_draws.csv")))
+    cuts = statistics.quantiles(ratios, n=1000, method="inclusive")   # cuts[k-1] = k/1000 quantile
+    out += [("closureRatioReconSe", statistics.stdev(ratios)),
+            ("closureRatioReconLo", cuts[24]), ("closureRatioReconHi", cuts[974])]
+
+    # Plug-in line for the shifted-share formula, equation eq:ShiftedShare (added 2026-12-27),
+    # at the baseline (5% haven, GILTI add-on, epsilon = 3).
+    b_sh, b_in = calib["betaShare"], calib["betaIntlSame"]
+    returned = 1 - (GAP_POST / GAP_PRE) ** 0.5
+    num = -(0.35 - 0.21) * b_sh
+    den = returned * (b_in + GAP_POST * b_sh) + ADDON * b_sh
+    share_pre = num / den
+    share_post = (1 - returned) * share_pre / ((1 - returned) * share_pre + 1 - share_pre)
+    out += [("plugCutDom", 0.35 - 0.21), ("plugGapPost", GAP_POST), ("plugAddon", ADDON),
+            ("plugReturned", returned), ("plugNum", num), ("plugDen", den),
+            ("plugSharePrePct", 100 * share_pre), ("plugSharePostPct", 100 * share_post)]
+
+    rb = {(r["outcome"], r["variant"], r["term"]): (float(r["coef"]), float(r["se"]))
+          for r in csv.DictReader(open(TABLES / "cszz_reconciliation_robust.csv"))}
+    for name, outcome, variant, term in (
+            ("ucGiltiWideCapx", "log_capx", "baseline (7 industries)", "gilti_exp"),
+            ("ucGiltiWideEmp", "log_emp", "baseline (7 industries)", "gilti_exp"),
+            ("ucGiltiWideSicCapx", "log_capx", "SIC 3-digit x year", "gilti_exp"),
+            ("ucGiltiWideSicEmp", "log_emp", "SIC 3-digit x year", "gilti_exp"),
+            ("ucGiltiEsCapxEleven", "log_capx", "event study, industry x year", "gilti_2011"),
+            ("ucGiltiEsCapxThirteen", "log_capx", "event study, industry x year", "gilti_2013")):
+        out += [(name, rb[(outcome, variant, term)][0]), (f"{name}Se", rb[(outcome, variant, term)][1])]
+    out.append(("ucGiltiEsCapxPostMaxT",
+                max(abs(rb[("log_capx", "event study, industry x year", f"gilti_{t}")][0]
+                        / rb[("log_capx", "event study, industry x year", f"gilti_{t}")][1])
+                    for t in range(2017, 2024))))
+    es_emp = {t: rb[("log_emp", "event study, industry x year", f"gilti_{t}")]
+              for t in list(range(2011, 2016)) + list(range(2017, 2024))}
+    out += [("ucGiltiEsEmpFifteen", es_emp[2015][0]), ("ucGiltiEsEmpFifteenSe", es_emp[2015][1]),
+            ("ucGiltiEsEmpPostMaxT", max(abs(es_emp[t][0] / es_emp[t][1]) for t in range(2017, 2024))),
+            ("ucGiltiEsEmpPreMax", max(es_emp[t][0] for t in range(2011, 2016))),
+            ("ucGiltiEsEmpPostMin", min(es_emp[t][0] for t in range(2017, 2024)))]
 
     with open(TABLES / "draft_extras.csv", "w") as fh:
         fh.write("key,value\n")

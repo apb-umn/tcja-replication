@@ -210,6 +210,33 @@ def main() -> None:
           beta_share / abs(float(calib["betaEtrSame"]["value"])), 1e-3)
     check("closureEtrRecon == case_study_samples All ETR", float(ex["closureEtrRecon"]["value"]),
           float(cs["csAllEtr"]["value"]), 1e-5)
+    # The ratio's bootstrap interval (added 2026-12-27) must contain the point estimate.
+    lo, hi = float(ex["closureRatioReconLo"]["value"]), float(ex["closureRatioReconHi"]["value"])
+    mid = float(ex["closureRatioRecon"]["value"])
+    check("closureRatioRecon inside its bootstrap interval", min(max(mid, lo), hi), mid, 1e-9)
+
+    # GILTI-exposure sentences under the user-cost table (added 2026-12-27). The text says the
+    # capex estimate is in Panel A with stars, and that no event-study year after 2016 is significant.
+    rb = {(r["outcome"], r["variant"], r["term"]): r
+          for r in csv.DictReader(open(INPUTS / "tables" / "cszz_reconciliation_robust.csv"))}
+    check("draft_extras ucGiltiWideSicCapx == cszz_reconciliation_robust.csv",
+          float(ex["ucGiltiWideSicCapx"]["value"]),
+          float(rb[("log_capx", "SIC 3-digit x year", "gilti_exp")]["coef"]), 1e-5)
+    tmax = float(ex["ucGiltiEsCapxPostMaxT"]["value"])
+    check("GILTI capex event study: no year after 2016 significant at 10%", min(tmax, 1.645), tmax, 1e-9)
+    # Employment sentences (added 2026-12-28): negative every year 2011-2015, positive every year
+    # after, none after 2016 significant at 5%.
+    tmax = float(ex["ucGiltiEsEmpPostMaxT"]["value"])
+    check("GILTI employment event study: no year after 2016 significant at 5%", min(tmax, 1.96), tmax, 1e-9)
+    pre, post = float(ex["ucGiltiEsEmpPreMax"]["value"]), float(ex["ucGiltiEsEmpPostMin"]["value"])
+    check("GILTI employment event study: all 2011-2015 coefficients negative", min(pre, 0.0), pre, 1e-9)
+    check("GILTI employment event study: all 2017-2023 coefficients positive", max(post, 0.0), post, 1e-9)
+
+    # Shifted-share formula printed in Section 4.2 (added 2026-12-27) must reproduce Table 9.
+    check("eq:ShiftedShare plug-in == gShiftedPreStatFiveEpsThree", float(ex["plugSharePrePct"]["value"]),
+          float(calib["gShiftedPreStatFiveEpsThree"]["value"]), 1e-4)
+    check("eq:ShiftedShare post share == gShiftedPostStatFiveEpsThree", float(ex["plugSharePostPct"]["value"]),
+          float(calib["gShiftedPostStatFiveEpsThree"]["value"]), 1e-4)
 
     # 14. Cash versus book ETR (draft 6 since 2026-12-21): the book row is Table 7's ETR.
     check("draft_extras bookEtrPooled == Table 7 beta_ETR", float(ex["bookEtrPooled"]["value"]), beta_etr, 1e-5)
