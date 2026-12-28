@@ -239,7 +239,8 @@ def make_figure(trend, out_path):
 
     plt.tight_layout()
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    fig.savefig(out_path, bbox_inches="tight")
+    # No creation date in the PDF, so an unchanged figure rewrites to an identical file.
+    fig.savefig(out_path, bbox_inches="tight", metadata={"CreationDate": None})
     plt.close(fig)
 
 

@@ -384,7 +384,7 @@ What to expect from `compare_to_reference.py` (against `clean_rebuild`):
 ## 7. Modifications made for this package
 
 The analysis and paper scripts are copied verbatim from the authors'
-repository (`github.com/apb-umn/TaxReconciliation`, commit `c75ea5a9`,
+repository (`github.com/apb-umn/TaxReconciliation`, commit `cdd21ad0`,
 2026-12-28). Every edit is marked `# [replication package]` and only adds a
 fallback for a file that is not in the package; with all inputs present the
 code paths are the originals.
