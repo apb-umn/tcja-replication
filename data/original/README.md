@@ -7,7 +7,7 @@ folder with exactly these names, then run `bash run_all.sh` from the package roo
 | File | Source | Required? | Enables |
 |---|---|---|---|
 | `compustat_data.csv` | Compustat Fundamentals Annual (`comp.funda`) | **yes** | everything |
-| `compustat_segments.csv` | Compustat Historical Segments (`comp.wrds_segmerged` / `comp.seg_*`) | optional | foreign revenue share (2 in-text counts, Table B.2 row 4), capital location (§3.2 sentences) and Table B.4, Panel A |
+| `compustat_segments.csv` | Compustat Historical Segments (`comp.wrds_segmerged` / `comp.seg_*`) | optional | foreign revenue share (2 in-text counts, Table B.2 row 4), capital location (§3.2 sentences), Table B.4, Panel A, and (with Exhibit 21) the estimates quoted under Table B.4 |
 | `subsidiaries*.csv` | WRDS SEC Analytics Suite, Exhibit 21 subsidiaries (one or several files) | optional | subsidiary-network predictors (Table B.2 rows 5–7) and the double-Irish exclusions (§3.3) |
 
 Without an optional file, `run_all.sh` substitutes the authors' aggregate
@@ -33,7 +33,8 @@ rows blank; nothing else changes.
   and `analysis/capex_location_test.py`: `sppe dp` (plus items above).
   Downloading all variables also works (the authors' file had 980 columns, 1.2 GB).
   Optional: `fatp fatb` (machinery and equipment, buildings), used by
-  `analysis/cszz_reconciliation.py` for Table B.4, Panel A, together with Segments.
+  `analysis/cszz_reconciliation.py` for Table B.4, Panel A, together with Segments, and by
+  `analysis/cszz_reconciliation_robust.py` for the estimates quoted under that table.
 * CSV with a header row.
 
 The authors' extract (downloaded 2026-04-18) had 398,792 rows (363,031 unique
