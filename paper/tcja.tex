@@ -964,14 +964,21 @@ percentage points per percentage point of tax increase.
 Among more exposed companies, we find no differential change in 
 investment, employment, or the geographic distribution of sales and installed capital.
 A neoclassical model of a multinational that chooses where to book its
-income rationalizes this pattern: the reform raised the average tax on
+income rationalizes this pattern. The reform raised the average tax on
 income booked abroad relative to income booked at home, which governs
 where profits are reported.
 The model predicts that a 15 percent global minimum tax collected where shifted income is 
 booked would bring more profits onshore but would redirect some tax revenue from
 the U.S.~Treasury to foreign governments.\footnote{%
-We thank Vishruth Parikh for valuable research assistance.  This research 
-has been supported by National Science Foundation grant SES-2214248 and the 
+We thank Vishruth Parikh for valuable research assistance and
+seminar participants at the Federal Reserve Bank of Minneapolis,
+the International Monetary Fund, 
+the Sargent Alumni Reading Group, 
+and the European University Institute for
+their comments on an earlier draft. 
+The reconciliation panel and analysis code are available at
+\url{https://github.com/apb-umn/tcja-replication}.
+This research has been supported by National Science Foundation grant SES-2214248 and the 
 Heller-Hurwicz Economics Institute.}
 \end{abstract}
 
@@ -983,10 +990,10 @@ Heller-Hurwicz Economics Institute.}
 
 One of the central policy goals of the Tax Cuts and Jobs Act (TCJA) of 2017 was to
 reduce incentives for profit shifting by U.S.~multinationals and to 
-encourage the onshoring of profits in the United States. Toward this goal, 
+encourage the onshoring of profits to the United States. Toward this goal, 
 the federal corporate tax rate was lowered from 35
 to 21 percent, special deductions for foreign-derived income were created,
-tax floors for foreign intangible income and deductible payments to foreign
+tax floors on foreign intangible income and deductible payments to 
 affiliates were introduced,
 and
 indefinite tax deferrals abroad were disallowed.
@@ -1036,7 +1043,7 @@ Compustat sales for our main sample period 2013--2024.
 
 Once we have the firm-year panel, we group reconciliation adjustments into 
 economically meaningful categories.  There are two main categories related to TCJA. 
-The first category, which was described earlier, 
+The first, which was described earlier, 
 includes all adjustments related to differences in 
 taxation of profits booked
 in the United States and profits booked abroad. 
@@ -1052,13 +1059,13 @@ in the international tax gap occurring in technology,
 pharmaceuticals, manufacturing, and oil and gas. 
 
 Using our difference-in-differences framework, we estimate that one percentage 
-point more pre-TCJA exposure is associated with a 
+point more pre-TCJA exposure is associated with a closure of
 \AbsRatioNum{\IntlCoef}\ percentage points 
-closure in the international contribution to the tax rate gap.
+in the international contribution to the tax rate gap.
 Furthermore, we find there was a significant pass-through to higher 
 effective tax rates:
-one percentage point more pre-TCJA exposure is associated with a
-\AbsRatioNum{\EtrCoef}\ percentage points increase in the rate.
+one percentage point more pre-TCJA exposure is associated with an increase of
+\AbsRatioNum{\EtrCoef}\ percentage points in the rate.
 To provide context, 
 consider two companies in the same industry whose international contributions
 to the tax rate gap differed by 
@@ -1104,7 +1111,7 @@ foreign earnings of U.S.~multinationals, which is known as the tax on global
 intangible low-taxed income (GILTI). We estimate how much more tax firms 
 with larger pre-TCJA foreign tax advantages reported under the GILTI
 provision after the reform. This estimate can be used to infer how much 
-shifted income stayed abroad. Comparing what stayed with what came back 
+shifted income stayed abroad. Comparing amounts remaining with amounts that came back 
 helps gauge how strongly profit shifting responds to tax incentives.
 
 To interpret the empirical findings, we propose a minimal neoclassical model
@@ -1123,11 +1130,10 @@ the share of the foreign tax advantage---as measured by the
 international contribution in the income tax reconciliation 
 table---attributable to pure profit-shifting to low-tax jurisdictions 
 with no substantive productive operations. For our baseline, 
-we find a share of \RoundNum{\GPsiStatFiveEpsThree} percent.
-Shifted income accounted for \RoundNum{\GShiftedPreStatFiveEpsThree}
-percent of foreign profits before TCJA. We estimate that the amount
-of shifted income fell by \RoundNum{\GRebookedStatFiveEpsThree}
-percent after the reform.
+we find this share is \RoundNum{\GPsiStatFiveEpsThree} percent.
+We estimate that shifted income accounted for \RoundNum{\GShiftedPreStatFiveEpsThree}
+percent of foreign profits before the reform and
+fell by \RoundNum{\GRebookedStatFiveEpsThree} percent after the reform.
 
 We assess how sensitive our estimates of shifted income before 
 and after TCJA are to the evidence used to construct them. Our 
@@ -1149,41 +1155,39 @@ income back to the United States.
 
 In 2021, governments participating in the OECD/G20 Inclusive 
 Framework agreed on a 15 percent global minimum tax for large 
-multinationals. Starting from the post-TCJA tax system,
-we use our model to ask what happens when the 
-jurisdictions where shifted income is reported collect the
-minimum tax. The answer depends on whether a firm already pays the 
-additional U.S.~tax on shifted income that TCJA introduced. For a firm 
-that does, the minimum tax mostly changes which government collects: the
-foreign tax is credited against the U.S.~tax, so the firm's total tax on 
-shifted income rises by much less than the foreign tax does. The gain from 
-shifting narrows only modestly, and in our baseline about one-fifth of the 
-income still shifted after TCJA returns to the United States. 
-The U.S.~Treasury gives up its tax on all the shifted income that stays 
-abroad and collects the corporate income tax only on the part that returns. 
-In our baseline it loses revenue, and the foreign governments gain. 
-For a firm with excess foreign tax credits, which pays no additional 
-U.S.~tax on shifted income, the minimum tax raises the tax on shifted 
-income in full. More of its shifted income returns, and the United States 
-gains revenue.
+multinationals. 
+We use our model to ask what would happen if the
+jurisdictions where shifted income is booked collected that tax
+under the post-TCJA tax system. The effects depend on whether the
+firm already pays an additional U.S.~tax on shifted income. For a
+firm that does, the foreign tax credit offsets much of the increase
+in foreign tax, so the tax advantage of shifting narrows only
+modestly. In our baseline, about one-fifth of the income still
+shifted after TCJA returns to the United States. The U.S.~Treasury
+collects less tax on the profits that return than it previously
+collected on shifted income, so U.S.~revenue falls and foreign tax
+revenue rises. A firm with excess foreign tax credits can already
+avoid additional U.S.~tax on shifted income, so it faces the full
+increase in foreign tax. A larger share of its shifted income
+returns to the United States, and the Treasury gains revenue.
 
 
 \subsection{Related Literature}
 
 The income tax reconciliation table has been studied before, but collected by hand 
 and used to answer different questions. \citet{DyrengHanlonMaydewThornock2017} 
-document a quarter-century decline in the effective tax rates of U.S.~companies. 
+documented a quarter-century decline in the effective tax rates of U.S.~companies. 
 \citet{DrakeHamiltonLusch2020} hand-collected reconciliation items 
-over the period 1996--2015 and use it to study the role of valuation allowances in
+over the period 1996--2015 and used them to study the role of valuation allowances in
 explaining differences in effective tax rates over time and across companies.
-\citet{SchwabStombergXia2022} use the reconciliation table to separately 
+\citet{SchwabStombergXia2022} used the reconciliation table to separately 
 study factors related and unrelated to tax avoidance over the period 2008--2016.
 We automate the extraction 
-over every 10-K filer on EDGAR from 1998 to 2024 and link the result to 
+over Compustat-linked 10-K filings on EDGAR from 1998 to 2024 and link the result to 
 Compustat, which is what makes it possible to follow the international 
 contribution to the tax gap across the 2017 reform for the full 
 population of public companies rather than a hand-collected subset. 
-\citet{DonohoeMcGillOutslay2012} catalogue what these SEC disclosures 
+\citet{DonohoeMcGillOutslay2012} catalogued what these SEC disclosures 
 cannot reveal about a multinational's foreign operations. The
 classification diagnostics in Appendix~\ref{app:categories} 
 are our accounting of those limits.
@@ -1192,18 +1196,18 @@ The main focus of our paper is multinational profit shifting.
 Since \citet{HinesRice1994}, who regressed affiliates' reported 
 profits on tax-rate differences across countries, the responsiveness 
 of booked income to tax differentials has been estimated many ways. 
-\citet{Dharmapala2014} surveys this literature. \citet{DowdLandefeldMoore2017} 
-use U.S.~tax returns to show that profit-shifting responses are highly
+\citet{Dharmapala2014} surveyed this literature. \citet{DowdLandefeldMoore2017} 
+used U.S.~tax returns to show that profit-shifting responses are highly
 nonlinear, which is why we distinguish rates in tax havens from the average
 rates on foreign operations when interpreting the data through the lens of
 neoclassical theory (in Section~\ref{sec:Theory}).
-At the aggregate level, \citet{TorslovWierZucman2023} estimate that 
-roughly a third of global multinational profits are shifted to tax havens, 
-with U.S.~companies shifting more than half of their profits and 
+At the aggregate level, \citet{TorslovWierZucman2023} estimated that 
+roughly a third of multinationals' foreign profits worldwide are shifted to tax havens, 
+with U.S.~companies shifting more than half of their foreign profits and 
 multinationals from other nations shifting about a quarter.
-Their estimates are the natural comparison for the pre-TCJA profit shifted 
-shares we recover later in Section~\ref{sec:Theory}.
-\citet{GuvenenMataloniRassierRuhl2022} show that this profit shifting 
+Their estimates provide a benchmark for our estimate of the share of pre-TCJA foreign
+profits attributable to shifting in Section~\ref{sec:Theory}.
+\citet{GuvenenMataloniRassierRuhl2022} showed that profit shifting 
 distorts measured U.S.~output, productivity, and the labor share. 
 
 Closest to our analysis are the studies by \citet{Grubert2003,Grubert2012}, who used
@@ -1211,9 +1215,9 @@ company-level Internal Revenue Service (IRS) microdata from Forms 1120 and 5471.
 \citet{Grubert2003} studied R\&D intensive controlled foreign corporations 
 and estimated that half of observed differences in profitability between high 
 and low-tax countries was due to shifting income derived from R\&D operations.
-\citet{Grubert2012} estimates that a one percentage point increase in foreign effective 
+\citet{Grubert2012} found that a one percentage point increase in foreign effective 
 tax rates reduces the foreign share of multinational income by roughly 0.7 percentage 
-points.  His empirical strategy relies on variation across firms in the
+points.  His empirical strategy relied on variation across firms in the
 change in their effective foreign tax rates between 1996 and 2004,
 whereas we exploit TCJA as a 
 large policy shock and compare firms with different pre-reform exposure to 
@@ -1223,7 +1227,8 @@ of identifying variation for estimating the effect of tax incentives on the
 location of reported profits.  In terms of the estimate of interest,
 our point estimate of the response of reported foreign profits to tax
 incentives is larger than in Grubert's pre-TCJA sample, although his
-estimate lies within our 95 percent interval. With our dataset that includes information on capital expenditures,
+estimate lies within our 95 percent interval. 
+With our dataset that includes information on capital expenditures,
 research and development, and growth in sales and employment, we also
 extend the analysis of \citet{Grubert2012} who did not have such measures
 of real activity.
@@ -1231,27 +1236,27 @@ of real activity.
 The literature evaluating TCJA is already large (see, for example, 
 \citet{Dharmapala2024} and \citet{GravelleMarples2025} for surveys).  
 Two findings in that literature frame ours. First, on aggregate profit shifting, 
-\citet{GarciaBernardoJanskyZucman2026} combine survey, tax, and financial-statement 
-data and find that the share of U.S.~multinationals' profits booked abroad fell by 
+\citet{GarciaBernardoJanskyZucman2026} combined survey, tax, and financial-statement 
+data and found that the share of U.S.~multinationals' profits booked abroad fell by 
 only one to five percentage points after the reform and that the haven share 
 of foreign profits was roughly stable.
-\citet{Dharmapala2024} concludes that shifting fell by no more than the rate 
+\citet{Dharmapala2024} concluded that shifting fell by no more than the rate 
 cut alone would predict. Our design is complementary rather than contradictory. 
 We do not estimate the aggregate impacts. Instead, we estimate how much more the 
 most exposed companies onshored than their less exposed peers within the 
-same industry. We find that response to be large and concentrated 
-in R\&D-intensive firms---the heterogeneity the aggregate studies observe 
-but cannot attribute. Second, on investment, \citet{CSZZ2024} and 
-\citet{KennedyDobridgeLandefeldMortenson2022} study how investment
+same industry.  Our within-industry estimates help in interpreting the aggregate 
+evidence by showing that the onshoring response was large and concentrated 
+among R\&D-intensive firms.  Second, on investment, \citet{CSZZ2026} and 
+\citet{KennedyDobridgeLandefeldMortenson2022} studied how investment
 responded to TCJA's changes in the cost of capital. We ask whether
 firms that lost more of their foreign tax advantage changed investment
 more than their industry peers did and find no detectable difference.
 This finding is unchanged when we account for differences in investment
 incentives across firms in the same industry. \citet{CSZZ2026} do not
-model the reshoring of reported profits, and they note that corporate
+model the onshoring of reported profits, and they note that corporate
 tax revenue in 2021--2024 rebounded by much more than their model
 predicts, as both the corporate profit share and the effective tax rate
-rose. The reshoring of reported profits is what we measure.
+rose. The onshoring of reported profits is what we measure.
 
 The theory used to interpret our empirical findings distinguishes between two tax
 margins. Firms choose where to book income based on average tax-rate differences
@@ -1272,7 +1277,7 @@ panel of income tax reconciliation tables extracted from SEC Form
 tables and then the procedures used to extract and link them to the
 \citet{CompustatAnnual} database.\footnote{%
 Details on the samples and methods used to extract data 
-are provided in Appendix A and online code repository.}
+are provided in Appendix A and the GitHub repository.}
 
 \subsection{Reconciliation Table Description}
 
@@ -1309,9 +1314,9 @@ As we can see from Table \ref{tab:Alphabet}, Alphabet reports rates.
 The next set of rows reports the tax rate adjustments used
 to compute the effective tax rate.  
 These adjustment rows can be different company by company, but the first and last 
-row of the table are always the same. 
-Once we have extracted a table, we verify that the reported adjustments 
-sum to the reported effective tax rate. Because reconciliation 
+rows of the table are always the same. 
+Once we have extracted a table, we verify that the statutory rate plus the reported adjustments 
+equals the reported effective tax rate. Because reconciliation 
 tables satisfy a simple accounting identity---the statutory rate plus 
 all reported adjustments must equal the reported effective 
 tax rate---this check validates the extracted data before they enter our
@@ -1395,7 +1400,7 @@ When TCJA passed in 2017, new items appeared on the income
 tax reconciliation as shown in the second column of Table \ref{tab:Alphabet},
 namely, the one-time transition tax and the deferred tax
 effects.  The transition tax---sometimes listed as IRC Section 965---is a tax 
-on foreign earnings that had not yet been repatriated under the previous world-wide
+on foreign earnings that had not yet been repatriated under the previous worldwide
 tax system. Under TCJA, the United States moved toward a territorial system, in which
 dividends from foreign subsidiaries are exempt from U.S.\ tax through a
 100 percent dividends-received deduction. The one-time transition allowed companies to apply discounted tax rates:
@@ -1408,13 +1413,13 @@ Deferred tax effects reflect the remeasurement of existing deferred
 tax assets and liabilities following changes in tax law. Because 
 TCJA reduced the statutory corporate tax rate from 35 to 21 percent, 
 both were written down. The sign of the adjustment therefore depends
-on a firm's net position: companies with net deferred tax liabilities
+on a firm's net position---that is, companies with net deferred tax liabilities
 saw future obligations revalued downward and recorded a one-time
 reduction in tax expense, while companies with net deferred tax
 assets saw future deductions become less valuable and recorded an
 increase. Both are common in our sample, and it is this variation
-that the deferred-tax windfall analysis of Section \ref{sec:Windfall}
-exploits. For Alphabet, the adjustments were $-$1.4 and $-$1.2
+that the deferred-tax windfall analysis exploits (see Section \ref{sec:Windfall}).
+For Alphabet, the adjustments were $-$1.4 and $-$1.2
 percentage points in 2017 and 2018, respectively.
 In addition to the new TCJA items, Alphabet also paid non-deductible fines
 to the European Commission, which generated a positive adjustment 
@@ -1438,7 +1443,8 @@ on the list---which we will later call \emph{international}---is
 the primary focus
 of our study. Here, we include foreign rate differentials, foreign
 tax credits and withholding taxes, jurisdiction-specific tax holidays,
-Subpart F inclusions, and the three international provisions of TCJA: GILTI, 
+Subpart F inclusions, and the three international provisions of TCJA: 
+GILTI, 
 \emph{foreign-derived intangible income} (FDII), and 
 \emph{base erosion and anti-abuse tax} (BEAT).\footnote{%
 Within the international category, we separately track amounts reported as
@@ -1472,15 +1478,10 @@ differential.}
 
 The remaining categories in Table \ref{tab:Taxonomy} are not directly
 related to the international provisions of TCJA, though some are
-affected by its other provisions. The reform repealed the Section 199
-deduction, which sits in \emph{federal credits}, and lowered the
-federal benefit of deducting state taxes, which mechanically raises the
-\emph{state \& local} contribution at a 21 percent rate. Both are
-useful for our descriptive analysis of the pre- and post-reform
-period.
+affected by its other provisions. 
 The category in the third row is \emph{Federal credits} and includes
-federal tax credits such as the research credit and, before its repeal
-by TCJA, the 9 percent Section 199 deduction for qualified production
+federal tax credits such as the research credit and---before its repeal
+by TCJA---the 9 percent Section 199 deduction for qualified production
 activities inside the United States. Next is \emph{state \& local}, which is primarily
 state corporate income taxes.
 The \emph{valuation} category includes adjustments arising from the
@@ -1500,11 +1501,11 @@ goodwill, tax-exempt income, expenses related to mergers and
 acquisitions, and percentage depletion in excess of cost depletion. 
 Reconciliation items that are not elsewhere categorized (n.e.c.)~are 
 included in \emph{other}. Using Table \ref{tab:Alphabet} as an example, the
-foreign-rate row is \emph{international}, the two TCJA rows are
-\emph{one time}, the research credit is \emph{federal credits}, stock
-compensation and the European Commission fine are \emph{book v.~tax},
-the valuation allowance is \emph{valuation}, and ``other adjustments''
-is \emph{other}.\footnote{%
+foreign-rate row is in \emph{international}, the two TCJA rows are
+in \emph{one time}, the research credit is in \emph{federal credits}, stock
+compensation and the European Commission fine are in \emph{book v.~tax},
+the valuation allowance is in \emph{valuation}, and other adjustments
+is in \emph{other}.\footnote{%
 Categorizing the free-text row labels required a set of guidelines, 
 which are detailed in Appendix \ref{app:categories}.}
 Throughout what follows, a firm-year's contribution in a given category
@@ -1591,8 +1592,7 @@ tables, which are scored according to how
 closely their language and structure resemble an income tax reconciliation table. 
 For example, text blocks or tables  containing phrases such as ``effective tax rate,''
 ``statutory tax rate,'' or ``rate reconciliation'' would have high scores.
-We use the scores to rank candidates, not to exclude filings: every
-packet goes to the second stage, which turns it into standardized rows.
+Every packet of text and tables goes to the second stage and is mapped into a standardized row.
 We parse with a rule-based procedure if the structure of the table
 allows it and otherwise with a large language model. We then
 apply an arithmetic check to every observation. This recovers
@@ -1602,19 +1602,19 @@ describes the parsing steps and reports the counts at each of them.
 
 Because these tables typically report three years of data, the same
 firm-year often appears in as many as three filings. 
-When a firm-year appears in more than one filing, we prefer the observation 
-from the earliest filing year, then one that passes the arithmetic check, 
-then an original 10-K over an amendment, and finally a higher-confidence extraction.
-The repetition serves a dual purpose. It gives an independent check on the
-arithmetic of each table, and it recovers firm-years whose own filing
+When a firm-year appears in more than one filing, we select 
+the observation using the priority rules in 
+Appendix~A.
+The repetition serves a dual purpose: providing an independent check on the
+arithmetic of each table and recovering firm-years whose own filing
 could not be parsed. We find that \ShareNum{\PanelPriorYearPct}\ percent of the
 panel comes from the prior-year column of a later filing rather than
-from the filing for that year. Once we have eliminated duplicates, we link filings to
+from the filing in the same year. Once we have eliminated duplicates, we link filings to
 \citet{CompustatAnnual}, keeping observations for 1998--2024.
-From this process, we have panel of
+From this process, we have a panel of
 \CountNum{\AnalysisPanelFirmYears}\ firm-year reconciliations. 
 As a final check, we compare the extracted effective
-tax rate with the one implied by \citet{CompustatAnnual}: across
+tax rate with the one from \citet{CompustatAnnual}. Across
 linked firm-years the two agree to within half a
 percentage point in \ShareNum{\EtrAgreeHalfPct}\ percent of cases, with
 a median absolute difference of \RatioNum{\EtrAgreeMedianAbs}\
@@ -1623,8 +1623,8 @@ percentage points.
 Over the period 1998--2024, the year-by-year coverage rate has
 grown dramatically in line with higher usage of the HTML formatting.
 In 1998, our coverage is
-\ShareNum{\ReconCovInit}\ percent but 
-\ShareNum{\ReconCovGR}\ percent by 2008 (see Appendix A for the full series).
+\ShareNum{\ReconCovInit}\ percent and
+\ShareNum{\ReconCovGR}\ percent by 2008 (see Figure \ref{fig:CoverageByYear}).
 In Table \ref{tab:Coverage},
 we report the coverage rates when compared to all firm-years in \citet{CompustatAnnual}
 for the period 2013--2024 of our empirical analysis.
@@ -1646,7 +1646,7 @@ Averages are sales-weighted throughout, and industries follow the
 SIC-based classification reported in Appendix Table \ref{tab:SICcodes}. Beyond
 the reconciliation tables themselves, we use \citet{CompustatAnnual} for
 sales, pretax income, capital expenditures, research and development,
-employment, deferred taxes, and geographic segment sales.
+employment, and deferred taxes. We use \citet{CompustatSegments} for geographic segment sales.
 
 
 %
@@ -1737,8 +1737,8 @@ post-TCJA changes in the gap between effective and statutory corporate tax
  rates are attributed to a reduction in foreign tax advantages.
 The figures and tables that follow use every covered firm-year with
 positive sales, whether or not the firm was profitable:
-\CountNum{\PreTotalCounts}\ firm-years in 2013--2016 and
-\CountNum{\PostTotalCounts}\ in 2019--2024, with 2017 and 2018 omitted
+\CountNum{\PreTotalCounts}\ firm-years in 2013--2016, 
+\CountNum{\PostTotalCounts}\ in 2019--2024, and 2017 and 2018 omitted
 as transition years around enactment.
 
 \subsubsection{Aggregate}
@@ -1762,9 +1762,8 @@ hollow circles show the sales-weighted average total gap in the year.
 
 We use Figure \ref{fig:Contributions} to provide a stark visual
 description of the aggregate impact of TCJA on the effective tax rates paid
-by publicly traded firms reporting to the SEC.
-The most notable change is the collapse of the international contribution 
-(in red).
+by companies reporting to the SEC.
+The most notable change is the collapse of the international contribution.
 Prior to TCJA, the international contribution provided the largest tax relief
 on average. The post-TCJA collapse is
 especially noticeable against the other categories, none of which
@@ -1776,8 +1775,8 @@ we find a total gap of
 \ShareNum{\FigPreTotalAvg}\ percentage points, with the international contribution equal to 
 \ShareNum{\FigPreIntlAvg}.
 Averaging over 2019--2024,
-the total gap falls to
-\ShareNum{\FigPostTotalAvg}\ percentage points with the international contribution down to
+the total gap narrows to
+\ShareNum{\FigPostTotalAvg}\ percentage points with the international contribution moving toward zero, to
 \ShareNum{\FigPostIntlAvg}.
 
 
@@ -2064,8 +2063,8 @@ effective tax rate and the statutory tax rate, in percentage points. The \emph{T
 row is computed on the full
 sample using sales as weights. All other rows are computed using sales as weights 
 for the subset of firm-year observations in which that contribution category is present in the reconciliation. 
-The pre-TCJA period is 2013--2016 and the post-TCJA period is 2019–-2024.
-Transition years 2017-–2018 are omitted. Negative values indicate items that reduce the
+The pre-TCJA period is 2013--2016 and the post-TCJA period is 2019--2024.
+Transition years 2017--2018 are omitted. Negative values indicate items that reduce the
 effective tax rate relative to the statutory rate.}
 \end{tablenotes}
 \end{threeparttable}
@@ -2083,7 +2082,7 @@ effective tax rate relative to the statutory rate.}
 
 Next, we investigate the differences in income tax reconciliation contributions before
 and after TCJA for selected industries.\footnote{% 
-See the Appendix A for details on industry categorizations by SIC code.}
+See Appendix A for details on industry categorizations by SIC code.}
 As before, we compute the difference between the effective and statutory rates.
 In Figure \ref{fig:Industry}, we report sales-weighted industry
 averages of the tax gap in percentage points (pp) in two panels. 
@@ -2284,9 +2283,9 @@ are repeated here in the second column for convenience.
 The final columns show the sales-weighted 25$^{\rm th}$, 50$^{\rm th}$,
 and 75$^{\rm th}$ percentiles of the distribution for the
 pre- and post-TCJA periods.
-Comparing these periods, we find a significant shift to 
-higher rates across industries and a narrowing of the interquartile
-ranges for all but utilities. 
+The distribution of the tax rate gap shifts upward in most industries, 
+and the interquartile range narrows in five of the 
+seven industry groups.
 
 The main takeaways from the descriptive evidence are twofold.
 First, the largest change in the tax gap decomposition comes from
@@ -2424,8 +2423,8 @@ Entries report the distribution of the gap between the effective tax rate and th
 in percentage points, by industry. All statistics are computed on the full sample using
 sales as weights. \emph{Counts} are the number of firm-year observations in each industry-period cell. The 
 \emph{pre-TCJA}
-period is 2013--2016 and the \emph{post-TCJA} period is 2019–-2024. 
-Transition years 2017–2018 are omitted. Negative values
+period is 2013--2016 and the \emph{post-TCJA} period is 2019--2024. 
+Transition years 2017--2018 are omitted. Negative values
 indicate effective tax rates below the statutory rate. 
 Industries follow the SIC-based classification used elsewhere in the paper.}
 
@@ -2441,7 +2440,7 @@ Industries follow the SIC-based classification used elsewhere in the paper.}
 
 In this section, we exploit pre-TCJA heterogeneity in 
 company income tax reconciliation and balance sheet items to estimate
-causal effects of the post-TCJA outcomes. Of particular interest
+causal effects of TCJA on the post-reform outcomes. Of particular interest
 is the policy response of profit shifting and real productive activities.
 
 \subsubsection{Effective Tax Rate Pass-Through\label{sec:EffectiveTaxRate}} 
@@ -2455,19 +2454,20 @@ estimate the pass-through to effective tax rates.
 
 Our empirical strategy follows the standard difference-in-differences framework 
 described in \citet{AngristPischke2009}. 
-Our treatment intensity is each firm's average pre-TCJA international 
-contribution $\bar x^{\text{pre}}_{\text{Intl},i}$ to the tax rate gap
+Our treatment intensity is each firm's \emph{average pre-TCJA international 
+contribution to the tax rate gap}
+$\bar x^{\text{pre}}_{\text{Intl},i}$
 in percentage points for company $i$ over period 2013--2016.
 Firms with larger negative values 
 had greater exposure to foreign tax advantages before TCJA. 
-We compare these firms with less exposed firms after the reform.
-More specifically, we use the following specification
+We compare the outcomes of these firms to those of less exposed firms.
+More specifically, we use the following specification:
 \begin{equation}
   y_{it} =
   \alpha_i+\lambda_{j(i)t}
   +\beta
   \bigl(\bar x^{\text{pre}}_{\text{Intl},i}\times 1[t\in \text{post}]\bigr)
-  +\varepsilon_{it}
+  +\varepsilon_{it},
 \label{eq:PooledDiD}
 \end{equation}
 where $y_{it}$ is the outcome variable for $i$ in $t$, 
@@ -2484,7 +2484,7 @@ pretax income.\footnote{%
 The regressions also end earlier than the descriptive tables of Section
 \ref{sec:DescriptiveEvidence}, comparing 2019--2022 with 2013--2016
 rather than running through 2024. We use the shorter window because it
-is the more conservative one: extending the post-period to 2024 moves
+is the more conservative one. Extending the post-period to 2024 moves
 the international coefficient from \CoefNum{\IntlCoef}\ to
 \CoefNum{\IntlCoefLongWindow}.}
 
@@ -2501,7 +2501,7 @@ $\beta$ to be negative if the tax rate gap closes more for those
 with larger pre-TCJA foreign tax advantages.
 We then explore the effective tax rate 
 for firm $i$ in $t$, denoted here by ETR$_{it}$. Because the industry-by-year effects absorb the change common to an
-industry, a negative coefficient $\beta$ in this case says that companies
+industry, a negative coefficient $\beta$ in this case implies that companies
 with larger pre-TCJA foreign tax advantages had larger increases in their
 effective tax rates.
 
@@ -2509,12 +2509,12 @@ Before reporting results for the difference-in-differences
 regressions, we describe how exposure varies within industries 
 and show how the international contribution, effective tax
 rate, and foreign profit share evolved for firms with different levels of exposure.
-Identification comes from comparisons of companies facing 
-different pre-TCJA foreign tax advantages within the same industry.
-Thus, we have included industry-year fixed effects.
-In Table \ref{tab:INTLexposure}, we 
-report on the distribution of $\bar x^{\text{pre}}_{\text{Intl},i}$ 
-by industry for the sample of companies used to estimate $\beta$ in (\ref{eq:PooledDiD}).
+Since identification comes from comparisons of companies facing 
+different pre-TCJA foreign tax advantages within the same industry,
+we have included industry-year fixed effects in (\ref{eq:PooledDiD}).
+Table \ref{tab:INTLexposure}
+reports the distribution of $\bar x^{\text{pre}}_{\text{Intl},i}$ 
+by industry for the sample of companies used to estimate $\beta$.
 We find that for most of the sample---especially companies in technology,
 pharmaceuticals, and manufacturing---there is large within-industry variation in 
 international exposure. For example, 
@@ -2528,55 +2528,14 @@ percentiles are
 \ShareNum{\TechPSF}, respectively.
 Because a firm-year with no international line is assigned a
 contribution of zero, we also report the percentage of firms with a
-nonzero value---the share reporting an international line at all.
+nonzero value.
 For technology companies, we find
-\ShareNum{\TechNonzero}\ percent do.
+\ShareNum{\TechNonzero}\ percent have nonzero exposure.
 If we include all firms, the share of nonzeros is 
 \ShareNum{\AllInSampleNonzero}\ percent, with all 
-industries but utilities having a significant share of
+industries but utilities having a large share of
 companies with international exposure. 
 
-To show how relevant outcomes evolved around the TCJA reform,
-we estimate the following event-study regression:
-\begin{equation}
-  y_{it} =
-  \alpha_i+\lambda_{j(i)t}
-  +\sum_{s\neq 2016} \beta_s
-  \bigl(\bar x^{\text{pre}}_{\text{Intl},i}\times 1[t=s]\bigr)
-  +\varepsilon_{it},
-\label{eq:ESregression}
-\end{equation}
-with $\beta_{\rm 2016}$ normalized to zero.
-In Panels A and B of Figure \ref{fig:EventStudy},
-we report results using the international
-contribution and the effective tax rate as outcomes, 
-respectively.\footnote{Panel C is discussed in the next section.}
-In both panels, we find coefficients that are insignificant prior to 2016
-and significantly negative afterward. A negative $\hat\beta$ in Panel A
-means that companies with a larger pre-TCJA international contribution 
-had a larger move toward zero than their less-exposed peers.
-A negative $\hat\beta$ in Panel B means the effective tax
-rate faced by the more-exposed companies rises more after TCJA 
-than for the less-exposed companies.
-In 2017, there is a large decline in Panel B
-because of the one-time transition tax assessed 
-on foreign earnings that have not yet been repatriated 
-(Section 965).
-After 2018, we see that both sets of coefficients 
-in Panels A and B stabilize to levels that provide information on the differential 
-impacts for companies that were different  in their pre-TCJA exposure
-to foreign tax advantages.
-
-The coefficients before 2016 are close to zero in Panel A and not
-significantly different from zero in Panel B, so more-exposed firms show
-no steady drift in their tax advantages ahead of the reform. This does not rule out that part of their advantage was
-temporary. Exposure is the average international contribution over
-2013--2016, so the pre-TCJA coefficients in Panel A are estimated over
-the same years that define it, and they would be close to zero even if
-part of a firm's advantage in those years would have faded without the
-reform. For this reason, we also measure exposure over 2010--2012,
-before the pre-reform period, and report the results below and in
-Appendix~\ref{app:meanreversion}.
 
 
 %
@@ -2698,6 +2657,36 @@ Appendix~\ref{app:meanreversion}.
 \end{table}
 
 
+
+
+To show how relevant outcomes evolved around the TCJA reform,
+we estimate the following event-study regression:
+\begin{equation}
+  y_{it} =
+  \alpha_i+\lambda_{j(i)t}
+  +\sum_{s\neq 2016} \beta_s
+  \bigl(\bar x^{\text{pre}}_{\text{Intl},i}\times 1[t=s]\bigr)
+  +\varepsilon_{it},
+\label{eq:ESregression}
+\end{equation}
+with $\beta_{\rm 2016}$ normalized to zero.
+In Panels A and B of Figure \ref{fig:EventStudy},
+we report results using the international
+contribution and the effective tax rate as outcomes, 
+respectively.\footnote{Panel C is discussed in the next section.}
+In both panels, we find coefficients that are insignificant prior to 2016
+and significantly negative afterward. A negative $\hat\beta$ in Panel A
+means that companies with a more negative pre-TCJA international contribution 
+had a larger shift toward zero than their less-exposed peers.
+A negative $\hat\beta$ in Panel B means the effective tax
+rate faced by the more-exposed companies rose more after TCJA 
+than for the less-exposed companies.
+In 2017, there is a large decline in Panel B
+due to the one-time transition tax assessed 
+on foreign earnings that had not yet been repatriated 
+(Section 965).
+After 2018, we see that both sets of coefficients 
+in Panels A and B stabilize.
 
 
 
@@ -2888,40 +2877,41 @@ Appendix~\ref{app:meanreversion}.
   \end{minipage}
 
   \bigskip
-  \bigskip
 
 \end{figure}
 
 
 
 We turn now to the main results for the pooled difference-in-differences
-regression in (\ref{eq:PooledDiD}), which are shown in Table \ref{tab:PooledDiD}.
-Results for the international contribution and the effective tax rate
-are shown in the first two rows. The coefficient in the first column is
-$\hat\beta$ in the regression, with standard errors reported in parentheses.
+regression, which are shown in Table \ref{tab:PooledDiD}.
+The coefficient in the first column is
+$\hat\beta$ in regression (\ref{eq:PooledDiD}), with standard errors reported in parentheses.
 The last two columns provide information on the counts of 
-firms and total observations
-for our samples.
-Throughout, we write $\hat\beta_{\text{Intl}}$,
-$\hat\beta_{\text{ETR}}$, and, below, $\hat\beta_{\text{Share}}$
-for the estimates of $\beta$ in (\ref{eq:PooledDiD}) when the outcome
-$y_{it}$ is the international contribution, the effective tax rate, and
-the foreign profit share, respectively.
+firms and total observations for our samples.
+Results for the international contribution and the effective tax rate
+are shown in the first two rows. 
+Throughout, we write the coefficients for these outcome variables 
+as $\hat\beta_{\text{Intl}}$ and $\hat\beta_{\text{ETR}}$, respectively.
 Both are ratios of percentage points to percentage points and so are
 dimensionless. Our estimate of $\hat\beta_{\text{Intl}}$ is
-\CoefNum{\IntlCoef}: for each additional percentage point of pre-TCJA
+\CoefNum{\IntlCoef}, which implies that for each additional percentage point of pre-TCJA
 international exposure, the international contribution closes by
 \CoefNum{\IntlCoefAbs}\ percentage points after TCJA. Our estimate of
-$\hat\beta_{\text{ETR}}$ is \CoefNum{\EtrCoef}, so the same firm's
-effective tax rate rises by \CoefNum{\EtrCoefAbs}\ percentage points.
+$\hat\beta_{\text{ETR}}$ is \CoefNum{\EtrCoef}, which implies that the same firm's
+effective tax rate rises by \CoefNum{\EtrCoefAbs}\ percentage points.\footnote{%
+The effective tax rates in the reconciliation tables use
+accrued tax expense.
+Re-estimating with cash taxes paid as a share of pretax income, we find a
+coefficient of \CoefNum{\CashEtrPooled}\ \SENum{\CashEtrPooledSe}, compared with
+\CoefNum{\EtrCoef}\ \SENum{\EtrSe}\ for the effective tax rate.}
 The ratio of these coefficients $\hat\beta_{\rm ETR}/\hat \beta_{\rm Intl}$---which
-is roughly \RoundNum{\PassthroughEtrPct} percent---is the pass-through
+is roughly \RoundNum{\PassthroughEtrPct} percent---is our estimate of the pass-through
 to higher effective rates.
 
 To put these estimates in context, consider the impact of TCJA on effective tax
 rates in the technology sector. 
 The average international contribution in the income tax reconciliation before TCJA was 
-\ShareNum{\TechIntlPre}\ percentage points. After TCJA, this fell to
+\ShareNum{\TechIntlPre}\ percentage points. After TCJA, this moved toward zero, to
 \ShareNum{\TechIntlPost}, implying a closure of 
 \ShareNum{\TechIntlClosure}.  We can see this change in the first row of Figure 
 \ref{fig:Industry}, Panel B. 
@@ -2932,35 +2922,16 @@ implied increase in the effective tax rate of
 This is smaller than the closure itself because part of it is returned
 through the other reconciliation categories. Appendix Table \ref{tab:ChannelDiD}
 estimates equation (\ref{eq:PooledDiD}) category by category. The
-coefficients sum to \CoefNum{\ChSumCoef}, against
+coefficients sum to \CoefNum{\ChSumCoef}, as against
 \CoefNum{\EtrCoef}\ for the effective tax rate itself, so the
-decomposition is close to exact. Outside international the coefficients
+decomposition is close to exact. For categories other than international, the coefficients
 sum to \CoefNum{\ChNonIntlCoef}, or
-\RoundNum{\ChOffsetPctCoef}\ percent of the international closure, and the
-two categories that carry it are valuation allowances and the residual
-category. For technology that is roughly
+\ShareNum{\ChOffsetPctCoef}\ percent of the international closure---primarily due to
+the valuation and other categories. For the technology sector, this implies roughly
 \ShareNum{\TechOtherChannels}\ of the
-\ShareNum{\TechIntlClosure}\ point closure. Companies did find some
+\ShareNum{\TechIntlClosure}\ point closure. In other words, companies did find some
 other ways to offset the loss in foreign tax benefits, but they
 recovered only about a quarter of it.
-
-The effective tax rates in the reconciliation tables are book rates:
-they relate income tax expense in the financial statements to pretax
-income, and tax expense is recorded when the income is earned rather
-than when the tax is paid. To check that more exposed companies also
-paid more tax, we re-estimate equation (\ref{eq:PooledDiD}) with taxes
-paid in cash (Compustat variable txpd) as a share of pretax income. The
-coefficient is \CoefNum{\CashEtrPooled}\ \SENum{\CashEtrPooledSe}, compared
-with \CoefNum{\EtrCoef}\ for the effective tax rate. The cash series,
-however, has a pre-trend: in the event-study regression
-(\ref{eq:ESregression}), its coefficients for 2013--2015 are positive,
-and the one for 2013 is significant at the 5 percent level, so the
-pooled estimate is larger in magnitude than the change measured against
-2016. Measured against 2016, the cash coefficients for 2019--2022 are about
-\RoundNum{\CashToBookPostPct}\ percent of the corresponding coefficients
-for the effective tax rate. Unlike the effective tax rate, the cash rate
-shows no jump in 2017: the one-time transition tax is recorded as an
-expense in 2017 but can be paid in installments over eight years.
 
 
 %
@@ -3024,8 +2995,10 @@ are reported in parentheses. $^{*} p<0.10$, $^{**} p<0.05$, $^{***} p<0.01$.}
 
 
 We check two reasons why the pattern in Table \ref{tab:PooledDiD} might have appeared even 
-without the TCJA reform. First, a temporary tax advantage in 2013--2016 could make a firm 
-look highly exposed, then fade on its own. This is the mean-reversion problem
+without the TCJA reform. First, a temporary tax advantage in 2013–2016 could make a firm 
+look highly exposed, then fade on its own. The flat pre-reform coefficients in Figure \ref{fig:EventStudy}
+do not rule this out, because exposure is measured over the same years. 
+This is the mean-reversion problem
 familiar from estimates of how taxable income responds to tax rates
 (see \citet{GruberSaez2002} and \citet{Weber2014}). We find that using exposure measured in 2010--2012 as an 
 instrument for exposure in 2013--2016 leaves the estimates in the table nearly unchanged. 
@@ -3043,7 +3016,8 @@ placebo dates, compared with
 around TCJA.
 Taken together, these checks show that our main results hold when we use earlier 
 tax records to predict exposure and that the estimated responses around TCJA are 
-substantially larger than at any of the four placebo dates.
+substantially larger than at any of the four placebo dates. (See Appendix Table 
+\ref{tab:MeanReversion} for more details.)
 
 
 \subsubsection{Profit Shifting\label{sec:ProfitShifting}} 
@@ -3064,13 +3038,13 @@ Panel C of Figure \ref{fig:EventStudy} shows the year-by-year estimates
 for the foreign profit share. Relative to 2016, the share fell more
 after TCJA for firms with larger pre-reform foreign tax advantages.
 With exposure measured over 2010--2012, the foreign profit share shows
-no significant trend before TCJA: the estimated pre-reform slope is
+no significant trend before TCJA. The estimated pre-reform slope is
 \CoefNum{\MrPreSlopeEarly}\ \SENum{\MrPreSlopeEarlySe}\ percentage points
 per year per point of exposure, and a joint test that the pre-reform
 coefficients are zero has a $p$-value of \RatioNumAbs{\MrPreJointPEarly}.
 In Table \ref{tab:PooledDiD}, we report our estimate in the third
-row, namely $\hat\beta_{\rm Share}$ equal to 
-\CoefNum{\PiShrCoef}.
+row---with the estimate denoted by $\hat\beta_{\rm Share}$ 
+and equal to \CoefNum{\PiShrCoef}.
 Using tax records from 2010--2012 to predict exposure leaves the 
 estimated decline in the foreign profit share nearly unchanged, from 
 \CoefNum{\PiShrCoef}
@@ -3079,55 +3053,43 @@ to
 percentage points per point of exposure.  At four placebo reform dates, 
 the same approach gives an average decline of 
 \CoefNum{\MrFakeAvgIvShare}
-points, none of the four significant, about one-quarter of the estimate around TCJA.\footnote{%
-Over the same period, the OECD and the European Union tightened the
-rules on profit shifting. The OECD's base erosion and profit shifting
-project ran from 2013 to 2015; its guidance that profits from
-intangibles follow the staff who develop and manage them entered the
-transfer pricing guidelines in 2016; tax authorities began exchanging
-country-by-country reports in 2018; and the European Union's
-anti-tax-avoidance directive, adopted in 2016, applied from 2019.
-Exposed firms may therefore have rebooked profit because their offshore
-structures became riskier rather than because the U.S.~gain from
-shifting fell. Two checks speak against this. First, we compare placebo
-windows before and during the OECD project. The declines in foreign
-profit shares, the narrowing of the international contribution, and the
-changes in effective tax rates are similar in the two sets of windows
-and much smaller than around TCJA. This comparison covers outcomes
-through 2016, so it cannot separate TCJA from the measures that took
-effect from 2016 to 2019. Second, the OECD guidance targets entities
-without staff in jurisdictions such as Bermuda and the Cayman Islands.
-Firms with subsidiaries in such jurisdictions before TCJA narrowed their
-international contribution by less per point of exposure than other
-firms, and their foreign profit shares and effective tax rates changed
-by amounts that are not statistically different from those of other
-firms.}
-Subtracting the average placebo response from the instrumented estimate
-leaves \CoefNum{\MrNetShare}. We therefore read the effect of TCJA on the
-foreign profit share as lying between \CoefNum{\MrNetShare}\ and
-\CoefNum{\MrTcjaIvShare}\ percentage points per point of exposure.
+points---about one-quarter of the estimate around TCJA---but none of the four are significant.\footnote{%
+OECD and European Union measures to curb profit shifting could also
+have led exposed firms to onshore profits. In a separate placebo
+exercise using three-year pre- and post-periods, we compare estimates
+from before and during the OECD initiative. The estimates are similar
+in the two sets of windows and much smaller than in a comparable
+three-year exercise around TCJA. The placebo windows end in 2016,
+so this exercise cannot distinguish the effects of TCJA from those
+of international measures that took effect around the same time.
+In a second check, we compare firms that reported subsidiaries in
+jurisdictions such as Bermuda or the Cayman Islands before TCJA with
+other firms. Their international contribution narrowed less per point
+of exposure, and we find no statistically detectable differences in
+their foreign profit share or effective tax rate responses.}
 
-The last step is to construct an interpretable estimate
-of the impact of profit-shifting in response to tax changes using the coefficient
-for the regression with the effective tax rate as the outcome variable.
-To be consistent, we need to use the same sample of companies that have nonmissing
-values for foreign profit (that is, variable, pifo in \citet{CompustatAnnual}).
-When we do, we find the coefficient in the effective tax rate regression is 
-\CoefNum{\ClosureEtrRecon}.
-This means that a 1 percentage point TCJA-induced effective tax rate increase is 
-associated with a 
-\RatioNum{\ClosureRatioRecon}\ percentage point decline in the foreign profit share. 
-Because this is a ratio of two estimates, we compute its standard error by
-resampling firms: the bootstrap standard error is 
-\RatioNum{\ClosureRatioReconSe}, and the 95 percent interval runs from 
-\RatioNum{\ClosureRatioReconLo}\ to \RatioNum{\ClosureRatioReconHi}.
+So far, we have measured how much the foreign profit share fell per
+percentage point of pre-TCJA exposure. To compare our results with
+earlier estimates of how sensitive profit shifting is to tax rates,
+we ask how much the foreign profit share fell per percentage point
+increase in the effective tax rate.
+To be consistent, we use the same set of firms for both estimates. Specifically, we
+re-estimate the effective tax rate regression on the firms used for
+the foreign profit share regression.
+For this sample,
+the effective tax rate coefficient is \CoefNum{\ClosureEtrRecon}.
+The ratio of the two coefficients implies that a one-percentage-point
+increase in the effective tax rate induced by TCJA is associated with
+a decline of \RatioNum{\ClosureRatioRecon}\ percentage points in
+the foreign profit share. Resampling firms gives a bootstrap standard
+error of \RatioNum{\ClosureRatioReconSe}\ and a 95 percent confidence
+interval of \RatioNum{\ClosureRatioReconLo}\ to \RatioNum{\ClosureRatioReconHi}.
 To put this into perspective, the average pre-TCJA exposure among firms with
 a negative international contribution is
 \ShareNum{\HetExpExposure}\ percentage points, and those firms held
-\ShareNum{\HetExpShare}\ percent of their pretax income abroad. The
-estimate implies a fall of \ShareNum{\HetExpDrop}\ percentage points in the foreign share
+\ShareNum{\HetExpShare}\ percent of their pretax income abroad. Our 
+estimates imply a fall of \ShareNum{\HetExpDrop}\ percentage points in the foreign share
 for such a firm, or about a tenth of the pre-TCJA share.
-
 
 To put these estimates in context, we can compare our estimation strategy
 and results to earlier work by \citet{Grubert2012}.
@@ -3152,8 +3114,8 @@ foreign profit share associated with
 a change in the total effective tax rate induced by the policy reform.
 Since we have already established that most of the induced change occurs
 through lower foreign tax advantages, the two ratios are conceptually close.
-Our point estimate is larger than his, but his estimate lies at the lower
-end of our 95 percent interval. A larger response would not be surprising: our identification 
+Our point estimate---in absolute value---is larger than his, but his estimate lies at the lower
+end of our 95 percent interval. A larger response should not be surprising given our identification 
 comes from a major tax reform that substantially reduced incentives for locating 
 profits abroad, whereas Grubert relies on variation across firms in
 effective foreign tax rate changes. Furthermore, our treatment intensity is based on firms' 
@@ -3179,7 +3141,7 @@ different from zero---the value
 is \CoefNum{\GeoRevenueBetaForeignSharePp} 
 with a standard error of
 \CoefNum{\GeoRevenueBetaForeignShareSePp}.
-This stands in contrast to the foreign profit share, where the
+This stands in sharp contrast to the foreign profit share, where the
 corresponding coefficient is \CoefNum{\PiShrCoef}\ and precisely
 estimated.
 
@@ -3191,13 +3153,13 @@ of our difference-in-differences specification as follows:
   +\beta D_{it} 
   +\delta (Z_i \times 1[t\in \text{post}])
   +\gamma (D_{it} \times Z_i)
-  +\varepsilon_{it}
+  +\varepsilon_{it},
 \label{eq:DiDvariant}
 \end{equation}
 where $D_{it}= \bar x^{\text{pre}}_{\text{Intl},i}\times 1[t\in \text{post}]$
-and $Z_i$ equal to a characteristic of company $i$
-with a continuous value that is winsorized and standardized.
-The idea is to improve our prediction of the profit-location responses
+and $Z_i$ is a pre-TCJA firm characteristic. 
+We winsorize and standardize the continuous characteristics. 
+The goal of this analysis is to improve our prediction of the profit-location responses
 using pre-TCJA firm characteristics.  Obvious candidates based on earlier
 work are R\&D intensities, measures of intangibles or intellectual property
 (if available), use of tax haven subsidiaries, foreign scope (for example, 
@@ -3213,7 +3175,7 @@ higher pre-TCJA R\&D-to-assets ratio raises the response by
 with a standard error of \CoefNum{\HetRdSe}, and a one standard
 deviation higher cash-to-assets ratio raises it by
 \CoefNum{\HetCash}\ \SENum{\HetCashSe}. Our measures of the use of tax havens, on the
-other hand, do not predict the response: the coefficient on having any
+other hand, do not predict the response. The coefficient on having any
 haven or conduit subsidiary is \CoefNum{\HetHaven}\
 \SENum{\HetHavenSe}, and on the count of such subsidiaries is
 \CoefNum{\HetHavenCount}\ \SENum{\HetHavenCountSe}. 
@@ -3225,8 +3187,9 @@ We next investigate if companies that lose their foreign tax advantages
 change the scale or location of their real activity once
 reported income shifts back to the United States.
 More specifically, we rerun our baseline event-study and pooled
-difference-in-differences regressions with $y_{it}$ given by one of 
-seven outcomes. The real-activity outcomes are
+difference-in-differences regressions with outcomes that are related
+to real activity and profit location.
+The real-activity outcomes are
 capital expenditures, R\&D expenditures,
 sales, and employment. The profit-location outcomes are pretax
 income, foreign pretax income, and domestic pretax income.\footnote{%
@@ -3244,12 +3207,12 @@ firm and firm-year counts for the pooled difference-in-differences
 regression.  We find no statistically significant differences by 
 exposure in changes in capital expenditures, R\&D spending, or employment. 
 Sales fell more for more-exposed firms than for their industry peers, 
-with the difference significant only at the 10 percent level.
+but the difference is only significant at the 10 percent level.
 The lower panel shows where the response does occur. Among profitable
 firms, we find no detectable difference by exposure in how
 total pretax income changed---the coefficient is
 \CoefNum{\RasPiPft}\ with a standard error of
-\CoefNum{\RasPiPftSe}. The coefficients on foreign and
+\CoefNum{\RasPiPftSe}. On the other hand, the coefficients on foreign and
 domestic pretax income are \CoefNum{\RasPiFoPft}\ and
 \CoefNum{\RasPiDomPft}, respectively. Foreign profits fell and domestic
 profits rose for more exposed firms relative to their industry peers,
@@ -3279,7 +3242,7 @@ and rerun the event-study regression in equation (\ref{eq:ESregression})
 and pooled difference-in-differences regression in equation (\ref{eq:PooledDiD})
 (with Compustat variables capxs and ppents).\footnote{%
 Geographic capital is reported by far fewer filers than the
-consolidated series, so these regressions run on
+consolidated series, so these regressions are run with
 \CountNum{\CapLocCapxFirms}\ firms for expenditures and
 \CountNum{\CapLocPpeFirms}\ for stocks.}
 
@@ -3299,10 +3262,10 @@ industry-by-year effects absorb changes common to firms in an industry,
 so our estimates tell us whether more exposed firms invested, hired,
 or sold more than their industry peers did. The results leave open whether
 TCJA raised investment overall.\footnote{% 
-\citet{CSZZ2024} estimate that TCJA substantially increased corporate
+\citet{CSZZ2026} estimate that TCJA substantially increased corporate
 investment. \citet{GravelleMarples2025} question whether an effect of
 that size is consistent with the aggregate investment data. Our
-within-industry comparison leaves the aggregate effect open.}
+within-industry comparison cannot resolve this debate.}
 TCJA also changed the cost of investing
 by different amounts across firms within the same industry. Our
 estimates in Table \ref{tab:PooledDiDRA} isolate the effect of losing
@@ -3326,7 +3289,7 @@ longer window, compared with
 and foreign capital stocks, we find no detectable differences by
 exposure in how either stock changed.
 
-Overall, the main takeaway from the difference-in-differences regression
+Overall, the main takeaway from the difference-in-differences regressions
 using variation in international exposure is that the loss in foreign tax
 advantages resulted in a significant profit relocation for more R\&D-intensive and
 liquid companies, with little differential response in real activities.
@@ -3468,7 +3431,7 @@ empirical specification:
 Before running the regression in equation (\ref{eq:DiDwindfall}), we check
 that the one-time deferred-tax remeasurement shows up in
 reported accounting earnings in 2017. We estimate the year-by-year analogue
-of equation (\ref{eq:DiDwindfall}),
+of equation (\ref{eq:DiDwindfall}), namely:
 \begin{equation}
   y_{it} =
   \alpha_i+\lambda_{j(i)t}
@@ -3597,7 +3560,7 @@ the companies to \citet{CompustatAnnual}.\footnote{%
 The opinions are U.S.~Tax Court and federal appeals court decisions in
 transfer-pricing cases collected by TPcases.com. Twenty of the companies
 involved are U.S.~firms with a Compustat identifier. Eight of them are
-not in the estimation sample, most because they were acquired before or
+not in the estimation sample because they were acquired before or
 during the sample period.} We identify
 \CountNum{\CsNoLitigDropped}\ companies in the same
 \CountNum{\CsAllFirms}-firm sample used for the Irish check. Excluding
@@ -3632,7 +3595,7 @@ and how much of that shifted income came back after the reform.
 \subsection{Multinational Optimization}
 
 Consider the problem of a multinational with domestic ($d$)
-and foreign ($f$) subsidiaries that maximizes world wide
+and foreign ($f$) subsidiaries that maximizes worldwide
 cash flow discounted at rate $r$ for its shareholders.
 This cash flow is net of income taxes, capital adjustment
 costs, and profit shifting concealment costs.
@@ -3668,9 +3631,14 @@ taxes at rate $\tau_{\ell,t}$ on profits in $\ell\in\{d,f,h\}$ with
 \end{align}
 where depreciation allowances by tax authorities are denoted by
 $z_jX_{j,t}$, $j\in\{{\scriptstyle R\&D},d,f\}$.\footnote{%
-Here, we simplify our analysis by using the same $\tau_f$ and the
-same $\tau_h$ for every firm, despite the fact that firms in our
-sample might face different effective rates abroad.}
+Each firm in the model can book shifted income in a single low-tax jurisdiction
+and the tax rates on shifted income ($\tau_h$) and foreign operating profits ($\tau_f$)
+are common across firms.  In practice, moving profits between foreign
+jurisdictions with different tax rates can change the international
+contribution while leaving the foreign profit share unchanged.
+Our decomposition abstracts from such moves.  For a model that allows firms to shift profits among several
+foreign jurisdictions and studies how governments set tax rates
+in response to shifting, see \citet{Hebous2026}.}
 The last two terms in (\ref{eq:cashflow}) are the tax savings paid
 to shareholders for profit shifting and the costs of concealing this
 activity.
@@ -3688,7 +3656,7 @@ This is an important distinction when considering the impacts of TCJA.
 Analyses of investment decisions following TCJA
 compare outcomes of firms with different user costs of capital:
 in a steady state without adjustment costs, the real block implies the
-condition of \citet{HallJorgenson1967},
+condition of \citet{HallJorgenson1967}:
 \begin{equation}
   \frac{\partial \pi_{\ell,it}}{\partial K_{\ell,it}}
    = (r+\delta)\,\frac{1-\tau_{\ell,t} z_\ell}{1-\tau_{\ell,t}},
@@ -3697,7 +3665,7 @@ condition of \citet{HallJorgenson1967},
 \end{equation}
 and an analogous condition for R\&D, which equates
 the marginal product of capital to the user cost of capital.
-(See, for example, \citet{CSZZ2024} and \citet{GravelleMarples2025},
+(See, for example, \citet{CSZZ2026} and \citet{GravelleMarples2025},
 who build on this framework.)
 In contrast, our analysis compares outcomes of firms with different exposure
 to foreign tax advantages and thus is concerned with the booking
@@ -3705,7 +3673,8 @@ decision, which in our environment is the choice
 $S^*_{it}$ that satisfies $C_i'(S^*_{it})=\tau_{d,t}-\tau_{h,t}$.
 Neither the domestic nor foreign user cost in  (\ref{eq:usercost})
 depends on the wedge $\tau_{d,t}-\tau_{h,t}$,
-and $S^*_{it}$ depends on nothing else: this is the separation.
+and $S^*_{it}$ depends on nothing else---this is the separation in 
+the ``real'' and ``booking'' problems.
 The distinction is the average-versus-marginal one of
 \citet{DevereuxGriffith2003}: the booking choice responds to the
 \emph{average} tax wedge on booked income, while the investment
@@ -3713,7 +3682,7 @@ choices respond to \emph{marginal} prices.
 
 TCJA narrows the tax advantage of shifting income in two ways: 
 by lowering the U.S.~corporate tax rate from 35 to 21 percent and by
-introducing the GILTI provision. This provision
+introducing the GILTI provision. The GILTI provision
 can raise the tax rate on shifted income that remains abroad
 by adding a residual tax equal to 10.5 percent less a credit of
 80 percent times the foreign tax already paid:
@@ -3754,29 +3723,28 @@ The numerator of the shifted share comes from the estimate for the
 foreign profit share, and the denominator, all profits reported abroad,
 comes from the estimate for the international contribution.
 
-To derive these estimates, we assume a concealment cost function:
+To derive these estimates, we assume a concealment cost function for firm $i$:
 \begin{equation}
   C_i(S) = c_i \frac{S^\varepsilon}{\varepsilon},
 \label{eq:costfunc}
 \end{equation}
-which nests the quadratic cost function of \citet{HinesRice1994} at $\varepsilon=2$.
+which nests the quadratic cost function of \citet{HinesRice1994} for given profits at $\varepsilon=2$.
 The cost stands for what a firm spends to set up and defend its transfer
 prices, including the expected cost of disputes with tax authorities. We
-assume that it is convex: small departures from arm's-length prices are
-easy to defend, and larger ones are harder. We also assume that it
+assume that it is convex because small departures from arm's-length prices are
+easy to defend, while larger ones are harder. We also assume that it
 depends only on the amount shifted, so that the booking choice does not
 affect investment.\footnote{%
-\citet{CSZZ2026} allow the cost of booking intangible capital abroad to
-depend on where the firm's tangible capital is located (their Appendix
-B.5). If it does not, the location of booked profit leaves the firm's
-investment decisions unchanged, which is the case we assume.}
-If the cost instead scaled with the size of the firm,
-$C_i=c_i\pi_i(S/\pi_i)^\varepsilon/\varepsilon$, the condition for shifted
-income as a share of profits would be the same, and so would the
-estimates below. Losing the gain from shifting would then also lower the
-return to real activity, and our estimates for real activity are not
-precise enough to rule this out.
-With this specification,
+\citet{HinesRice1994} scale the cost by profits and take profits as given 
+when the firm chooses how much to shift. If $C_i=c_i\pi_i(S/\pi_i)^\varepsilon/\varepsilon$,
+the condition for shifted income as a share of profits would be the same, and so
+would our estimates of shifted income. However, the gain from shifting 
+would rise with profits, and a loss of these gains would lower the return 
+to real activity. \citet{CSZZ2026} allow a dependence of this kind (in their Appendix B.5). 
+In Table \ref{tab:PooledDiDRA}, we find no statistically significant differences 
+by exposure in capital expenditures, R\&D, or employment, but the standard 
+errors are too large to rule out a response of this kind.}
+With the specification in (\ref{eq:costfunc}),
 the optimal choice $S_{it}^*$ satisfies $c_i S_{it}^{\varepsilon-1}=$ $\tau_{dt}-\tau_{ht}$.
 Thus the shifted income is proportional to the tax gap raised to the power
 $\eta\equiv 1/(\varepsilon-1)$, which is the elasticity of shifted income with respect
@@ -3832,7 +3800,7 @@ for the international contribution is derived as follows:
 (\tau_d^{\text{post}}-\tau_h^{\text{post}})
   \beta_{\text{Share},i}
 \right]}_{\beta_{\text{Intl},i}}
-x_{\text{Intl},i}^{\text{pre}}.
+x_{\text{Intl},i}^{\text{pre}}, 
 \label{eq:ChgIntl}
 \end{align}
 holding the tax on foreign operations $\tau_f$ fixed.
@@ -3863,23 +3831,25 @@ Dividing the first expression by the second, we have
           +(\tau_h^{\text{post}}-\tau_h^{\text{pre}})\,\beta_{\text{Share},i}}.
 \label{eq:ShiftedShare}
 \end{equation}
-Because $\beta_{\text{Intl},i}$ is negative, the numerator and the
-denominator are both negative. Everything on the right-hand side is a
-regression coefficient or a statutory tax rate, except $\rho_S$, which
-depends on the elasticity $\eta$.
+For a firm with negative pre-TCJA exposure, the numerator is negative
+because $\beta_{\text{Share},i}>0$ and the U.S.~tax rate fell.
+The denominator has the sign of
+$(S_i^{\text{pre}}+\pi_{f,i})/(\pi_i x_{\text{Intl},i}^{\text{pre}})$,
+which is also negative.
 
 The two coefficients, $\beta_{\text{Share}}$ and $\beta_{\text{Intl}}$, provide 
 evidence on how much income was shifted before TCJA 
 and how much remained abroad for a given value of $\eta$. To learn about $\eta$, 
 we use the GILTI amounts reported in firms’ tax reconciliations. We estimate the 
-same difference-in-differences regression  on the same 
+difference-in-differences regressions on the same sample of 
 \CountNum{\CsAllFirms}
-firms, using reported GILTI tax as a share of pretax income as the outcome. 
+firms in the foreign profit share regression,
+using reported GILTI tax as a share of pretax income as the outcome. 
 Let $\beta_{\text{GILTI},i}$
 denote the change in GILTI tax as a share of pretax profits per unit of pre-TCJA exposure.
 GILTI tax is zero before TCJA. After TCJA, the model applies the additional tax 
-rate $\tau_h^{\text{post}}-\tau_h^{\text{pre}}$ to the shifted income that remained abroad. 
-The regression equation is therefore:
+rate $\tau_h^{\text{post}}-\tau_h^{\text{pre}}$ to the shifted income that 
+remained abroad and, therefore, the regression equation is:
 \begin{align}
  \Delta\!\left(\frac{\text{GILTI tax}_i}{\pi_i}\right)
     &= (\tau_h^{\text{post}}-\tau_h^{\text{pre}})
@@ -3890,121 +3860,113 @@ The regression equation is therefore:
     &=  \underbrace{-(\tau_h^{\text{post}}-\tau_h^{\text{pre}})
         \frac{\rho_S}{1-\rho_S}\,\beta_{\text{Share},i} }_{\beta_{\text{GILTI},i}}\
         x_{\text{Intl},i}^{\text{pre}}.
+\label{eq:ChgGilti}
 \end{align}
-GILTI tax is paid only on shifted income that remained abroad. Set
-against the income that came back, which the foreign-profit-share
-coefficient measures, it gives $\rho_S/(1-\rho_S)$.
-The minus sign follows from the foreign-profit-share equation: more-exposed firms 
-have more negative $x^{\text{pre}}_{Intl,i}$ values, so a negative coefficient
-implies a larger increase in GILTI tax.
+The last line follows from equation~\eqref{eq:ChgForProfShare},
+which gives $(1-\rho_S)S_i^{\text{pre}}/\pi_i
+= -\beta_{\text{Share},i}x_{\text{Intl},i}^{\text{pre}}$.
+This is the share of pretax profits that returned to the United States.
+Multiplying by $\rho_S/(1-\rho_S)$ gives the share that stayed
+abroad. The model applies the GILTI top-up tax rate to that
+share. Because more-exposed firms have more negative values of
+$x_{\text{Intl},i}^{\text{pre}}$, a negative GILTI coefficient means
+that they reported larger increases in GILTI tax.
 
 The equations above describe changes for an individual firm.
-They are linear in shifted income and foreign operating profits per
-unit of exposure.
-We now use the pooled difference-in-differences estimates to 
-measure how those changes vary with pre-TCJA exposure 
-$\bar x_{\text{Intl},i}^{\text{pre}}$, the firm's average
-international contribution over 2013--2016.
-With common tax rates and a common elasticity in the model, the 
-same relationships apply to the estimated coefficients, with the
-firm-level quantities replaced by their averages.
+With common tax rates and a common elasticity, the fraction
+$\rho_S$ of shifted income that remains abroad is the same for
+every firm. As a result, the model links the three outcomes to
+shifted income and foreign operating profits through linear
+relationships that are common across firms. When we estimate
+each outcome on the same sample using the same specification,
+these relationships carry over to the pooled
+difference-in-differences coefficients. We can therefore use
+$\hat\beta_{\text{Intl}}$, $\hat\beta_{\text{Share}}$, and $\hat\beta_{\text{GILTI}}$
+in place of firm-specific coefficients in the formulas above.
 
-The regression with GILTI tax as the outcome yields an estimate of 
-\CoefNum{\GiltiBeta}
-(with standard error
-\CoefNum{\GiltiBetaSe})
-for $\beta_{\text{GILTI}}$.
-To translate this estimate into an elasticity, we first need a value
-for the tax rate on shifted income before TCJA, $\tau_h^{\text{pre}}$.
-In the IRS country-by-country reports for large U.S.~multinationals,
-accrued income taxes were
-\ShareNum{\CbcrEtrSixteen}
-percent of pretax profits in 2016 
-among profitable affiliates in the low-tax
-jurisdictions identified by \citet{TorslovWierZucman2023}.
-This rate motivates our baseline value for
-$\tau_h^{\text{pre}}$. With GILTI, the tax rate on shifted
-income rises to
-\ShareNum{\GiltiTauHPost}
-percent after TCJA.
+Estimating equation~\eqref{eq:PooledDiD} with GILTI tax as the outcome gives
+$\hat\beta_{\text{GILTI}}=\CoefNum{\GiltiBeta}$, with a standard
+error of \CoefNum{\GiltiBetaSe}. To infer how much shifted income
+remained abroad, we first need the additional tax rate that GILTI
+applies to that income in the model. We set the pre-TCJA tax rate
+on shifted income, $\tau_h^{\text{pre}}$, to 5 percent. This choice
+is motivated by the IRS country-by-country reports for large
+U.S.~multinationals. In 2016, accrued income taxes were
+\ShareNum{\CbcrEtrSixteen} percent of pretax profits among
+profitable affiliates in the low-tax jurisdictions identified by
+\citet{TorslovWierZucman2023}. Adding the GILTI top-up in
+equation~\eqref{eq:tauhpost} raises the tax rate on shifted income
+to \ShareNum{\GiltiTauHPost} percent.
 
-Using the GILTI estimate and the foreign-profit-share coefficient of
-\CoefNum{\PiShrCoef},
-we infer that 
-$\rho_S=$
-\RoundNum{\GiltiStayed}
+We use this top-up and the estimated coefficients
+$\hat\beta_{\text{Share}}=\CoefNum{\PiShrCoef}$ and
+$\hat\beta_{\text{GILTI}}=\CoefNum{\GiltiBeta}$ to solve
+equation~\eqref{eq:ChgGilti} for $\rho_S$. We estimate that
+\ShareNum{\GiltiStayed} 
 percent of pre-TCJA shifted income remained
-abroad. Given that the tax gap fell from
-\RoundNum{\GiltiGapPre}
+abroad. In equation~\eqref{eq:ChgForProfShare}, $\rho_S$ equals the
+ratio of the post-TCJA to the pre-TCJA tax gap raised to the power
+$\eta$. The tax gap fell from 
+\ShareNum{\GiltiGapPre} 
 to
-\ShareNum{\GiltiGapPost}
-percentage points,
-this implies an elasticity of $\eta=$
-\RatioNum{\GiltiEta}
-and a cost curvature of
-$\varepsilon=$
-\RatioNum{\GiltiEps}.
-The 95 percent interval for $\eta$ runs from \RatioNum{\GiltiEtaLo}\ to
-\RatioNum{\GiltiEtaHi}, which corresponds to $\varepsilon$ between
-\ShareNum{\GiltiEpsLo}\ and \ShareNum{\GiltiEpsHi}.
-Alternative measures of reported GILTI tax imply
-values of $\varepsilon$ between
-\ShareNum{\GiltiEpsNetFtc}
+\ShareNum{\GiltiGapPost} 
+percentage points. The share remaining
+abroad therefore implies an elasticity of 
+$\eta=\RatioNum{\GiltiEta}$
+and a cost curvature of 
+$\varepsilon=\RatioNum{\GiltiEps}$.
+The 95 percent confidence interval for $\eta$ runs from
+\RatioNum{\GiltiEtaLo} 
+to 
+\RatioNum{\GiltiEtaHi}, 
+corresponding to values of $\varepsilon$ between 
+\ShareNum{\GiltiEpsLo} 
 and
-\ShareNum{\GiltiEpsUsOnFor}.
-We use $\varepsilon=3$,
-corresponding to $\eta=0.50$, as our baseline and
-run sensitivity analysis in Section \ref{sec:Robustness}.\footnote{%
-We use two alternative measures of GILTI tax from the
-reconciliation tables. The first nets out separately reported
-post-TCJA foreign tax credits. The second uses broader categories such as
-``U.S.~tax on foreign earnings'' that include GILTI 
-as well as other foreign taxes. Appendix Table~\ref{tab:GiltiVariants}
-reports the estimates for each measure.} 
+\ShareNum{\GiltiEpsHi}. Alternative measures of reported GILTI tax
+give estimates of $\varepsilon$ between 
+\ShareNum{\GiltiEpsNetFtc} 
+and 
+\ShareNum{\GiltiEpsUsOnFor}. 
+We use $\varepsilon=3$, which
+corresponds to $\eta=0.50$, as our baseline and examine sensitivity
+in Section~\ref{sec:Robustness}.\footnote{%
+The first alternative measure nets out separately reported post-TCJA
+foreign tax credits. The second includes broader reconciliation
+categories, such as ``U.S.~tax on foreign earnings,'' that capture
+GILTI and other foreign taxes. Appendix Table~\ref{tab:GiltiVariants}
+reports the estimates for each measure.}
 
-In Table \ref{tab:BaselineModel}, we report the main
-results derived from the model.
-Here, we use the foreign-profit-share estimate from Table~\ref{tab:PooledDiD},
-$\hat\beta_{\text{Share}}=\CoefNum{\PiShrCoef}$, and re-estimate the
-international-contribution coefficient on the same \CountNum{\PiShrN}
-firms, obtaining $\hat\beta_{\text{Intl}}=\CoefNum{\BetaIntlSame}$.
-The first row is the post-TCJA tax rate on shifted income, $\tau_h^{\text{post}}$, taking into 
-account the GILTI tax top-up in (\ref{eq:tauhpost}).
-In our baseline, the GILTI top-up is \ShareNum{\GiltiAddon} percent implying
-a total tax rate of \ShareNum{\GiltiTauHPost} percent.
-The second row shows the implied tax rate on foreign
-operating profits that are not rebooked in a low-tax jurisdiction. 
-Once we have estimates for pre-TCJA
-shifted income and the profits from these foreign operations, we use
-the definition for the international contribution in the reconciliation
-table (see equation (\ref{eq:xintit})) to infer the tax rate $\tau_f$.
-For the baseline parameters, this rate is \ShareNum{\GTauFStatFiveEpsThree} percent---well below
-the U.S.~tax rates of 35 percent and 21 percent, respectively, before and after TCJA, 
-but higher than the \RoundNum{\CbcrEtrSixteen}\ percent rate on shifted income.
 
-The remaining rows in Table \ref{tab:BaselineModel} inform us 
+In Table~\ref{tab:BaselineModel}, we report the baseline model results.
+In addition to $\hat\beta_{\text{Share}}=\CoefNum{\PiShrCoef}$ and
+$\hat\beta_{\text{GILTI}}=\CoefNum{\GiltiBeta}$,
+we use an estimate of the international contribution coefficient 
+for the \CountNum{\PiShrN}-firm sample in the foreign-profit-share regression.
+For this sample, our estimate is $\hat\beta_{\text{Intl}}=\CoefNum{\BetaIntlSame}$.
+The first row of Table~\ref{tab:BaselineModel}
+reports the post-TCJA tax rate on shifted income
+discussed above. To obtain the tax rate on foreign operating profits
+in the second row, we use the model's estimates of shifted income
+and foreign operating profits to solve equation~\eqref{eq:xintit}
+for $\tau_f$. The implied rate is
+\ShareNum{\GTauFStatFiveEpsThree} percent.
+The remaining rows inform us 
 about the extent of profit-shifting before and after TCJA.
-The third row in the table  shows that shifted income accounted for
-\ShareNum{\GPsiStatFiveEpsThree} percent of the pre-TCJA foreign tax
-advantage. We calculate this share by dividing the tax savings on
-shifted income, given by the first term on the right-hand side of
-equation~(\ref{eq:xintit}), by the total tax savings on profits
-reported abroad. The fourth and fifth rows are the shifted
-shares of foreign profits, pre- and post-TCJA. In equation
-(\ref{eq:ShiftedShare}), the numerator is
-$-\RatioNum{\PlugCutDom}\times\CoefNum{\PiShrCoef}=\CoefNum{\PlugNum}$
-and the denominator is
-$\CoefNum{\PlugReturned}\times(\CoefNum{\BetaIntlSame}
-+\CoefNum{\PlugGapPost}\times\CoefNum{\PiShrCoef})
-+\CoefNum{\PlugAddon}\times\CoefNum{\PiShrCoef}=\CoefNum{\PlugDen}$,
-so the share was
-\ShareNum{\GShiftedPreStatFiveEpsThree} 
-before TCJA. After TCJA, shifted income is $\rho_S$ times its earlier
-level and foreign operating profits are unchanged, so the share is
-\ShareNum{\GShiftedPostStatFiveEpsThree}.
-Shifted income itself fell by
-\ShareNum{\GRebookedStatFiveEpsThree} percent, which follows from the
-fall in the tax gap and the elasticity alone.
+We find that profit shifting accounted for
+\ShareNum{\GPsiStatFiveEpsThree} 
+percent of the pre-TCJA foreign
+tax advantage. This is the tax savings on shifted income as a
+share of the total tax savings on profits reported abroad, using
+equation~\eqref{eq:xintit}. 
+Using equation~\eqref{eq:ShiftedShare}, we find that shifted income accounted for
+\ShareNum{\GShiftedPreStatFiveEpsThree} percent of foreign profits
+before TCJA. Applying the model to the post-reform tax gap lowers
+that share to \ShareNum{\GShiftedPostStatFiveEpsThree} percent.
+The final row of the table shows that the amount of
+shifted income fell by \ShareNum{\GRebookedStatFiveEpsThree}
+percent. This decline follows from the change in the tax gap and
+the baseline elasticity.
+
 
 
 
@@ -4063,35 +4025,25 @@ shifted income and the percent change in shifted income.
 \end{table}
 
 
-
-Our baseline estimate is that shifted income accounted for
-\ShareNum{\GShiftedPreStatFiveEpsThree} 
-percent of pre-TCJA foreign profits, with a standard error of
-\ShareNum{\BsBaseShiftedPreSe}\ percentage points. The 54 percent
-estimate of \citet{TorslovWierZucman2023} for U.S.~multinationals in
-2015 is above our point estimate and within one standard error of it. 
-To compute their estimate, \citet{TorslovWierZucman2023}
-use the ratio of pretax profits to employee 
-compensation at locally owned firms in each low-tax jurisdiction 
-as a benchmark and attribute the profits that foreign affiliates 
-report above that benchmark to profit shifting.
-An updated series reported in 
-\citet{AlstadsaeterEtAl2023} puts the share at 46 percent
-in 2015 and 52 percent in 2016. 
-For each year, the report divides the total estimated shifted income
-of U.S.~multinationals by their total reported foreign profits.
-It shows no sustained decline after
-TCJA, with estimates ranging from 46 to 51 percent over 2019--2022.
-In contrast, we compare changes after TCJA among firms in the same industry with
-different pre-TCJA foreign tax advantages. Using that comparison,
-our model implies that the shifted share of foreign profits fell to
-\ShareNum{\GShiftedPostStatFiveEpsThree} percent after TCJA.
-
-One limitation is that each firm in the model has a single low-tax
-jurisdiction. Income moved from one low-tax jurisdiction to another can
-change a firm's international contribution if their tax rates differ, but
-it leaves the foreign profit share unchanged. The calculations above do
-not account for such moves.
+Results in Table~\ref{tab:BaselineModel} can be compared to 
+\citet{TorslovWierZucman2023}, who estimate shifted profits by asking
+how much foreign affiliates in each tax haven would have earned
+if they had reported the same pretax profit per dollar of payroll
+as locally owned firms. Their measurement counts profits above that
+benchmark as shifted income. For U.S.~multinationals, they report
+an estimate of 54 percent of foreign profits in 2015, within one
+standard error of our pre-TCJA estimate. The updated series in
+\citet[Table~2.2]{AlstadsaeterEtAl2023} divides estimated shifted
+profits by total foreign profits of U.S.~multinationals each year.
+The resulting share ranges from 46 to 51 percent over 2019--2022.
+That aggregate share can remain stable even if firms that lost
+the largest foreign tax advantages onshored substantial profits.
+Our strategy uses that variation directly. We compare changes in
+foreign profit shares and reported taxes among firms in the same
+industry with different pre-TCJA foreign tax advantages. Using
+those responses, our model implies that the shifted share of
+foreign profits fell to \ShareNum{\GShiftedPostStatFiveEpsThree}
+percent after TCJA.
 
 
 
@@ -4180,35 +4132,36 @@ The next two rows compare the case with a quadratic cost function ($\varepsilon=
 in \citet{HinesRice1994} and one with a larger curvature parameter ($\varepsilon=4$)
 than the baseline model.
 Curvature matters most for how much shifted income we estimate remained abroad. 
-With quadratic costs ($\varepsilon=2$), shifted income accounts for about 
-\RoundNum{\GShiftedPostStatFiveEpsTwo} 
+With quadratic costs ($\varepsilon=2$), shifted income accounts for 
+\ShareNum{\GShiftedPostStatFiveEpsTwo} 
 percent of foreign profits after TCJA. That share rises to 
-\RoundNum{\GShiftedPostStatFiveEpsThree}
+\ShareNum{\GShiftedPostStatFiveEpsThree}
 percent in the baseline and 
-\RoundNum{\GShiftedPostStatFiveEpsFour}
+\ShareNum{\GShiftedPostStatFiveEpsFour}
 percent at $\varepsilon=4$. The three cases use the same estimated decline 
 in the foreign profit share. With more curvature, shifted income is less
 elastic ($\eta$ falls from 1 at $\varepsilon=2$ to 1/3 at $\varepsilon=4$), so
 that decline represents a smaller fraction of the income shifted before TCJA, 
 and the model infers that more was shifted to begin with and more stayed abroad. 
-Even at $\varepsilon=4$, the model implies that nearly a third of pre-TCJA shifted income came back.
-The assumed tax rate on shifted income matters less. Holding $\varepsilon=3$ fixed, 
-the shifted share of foreign profits falls from
-\RoundNum{\GShiftedPreStatZeroEpsThree}\ to
-\RoundNum{\GShiftedPostStatZeroEpsThree}\ percent when the pre-TCJA rate is 0
-and from \RoundNum{\GShiftedPreStatTenEpsThree}\ to
-\RoundNum{\GShiftedPostStatTenEpsThree}\ percent when it is 10 percent, against
-\RoundNum{\GShiftedPreStatFiveEpsThree}\ to
-\RoundNum{\GShiftedPostStatFiveEpsThree}\ percent in the baseline.
+Even at $\varepsilon=4$, the model implies that 
+\ShareNum{\GRebookedStatFiveEpsFour}\ 
+percent of pre-TCJA shifted income came back.
+The assumed pre-TCJA tax rate on shifted income matters less. Holding $\varepsilon=3$ fixed, 
+the shifted share of foreign profits falls by similar
+amounts across the three tax rates in Table~\ref{tab:ProfitShiftingSensitivity}.
 
-The estimates are somewhat lower when we exclude the
-\CountNum{\CsNoDblIrishDropped}\ firms with the Irish structures described
-in Section \ref{sec:Cases}. On the remaining \CountNum{\CsNoDblIrishFirms}\
-firms, with the baseline parameters, shifting accounts for
-\ShareNum{\CsNoDblIrishPsiEpsThree}\ percent of the pre-TCJA tax advantage
-and shifted income for \ShareNum{\CsNoDblIrishShiftedPreEpsThree}\ percent of
-foreign profits before TCJA and
-\ShareNum{\CsNoDblIrishShiftedPostEpsThree}\ percent after.
+Excluding firms with the Irish structures described in
+Section~\ref{sec:Cases} modestly lowers the estimated shares of
+the pre-TCJA foreign tax advantage and of foreign profits
+attributable to profit shifting. We exclude the
+\CountNum{\CsNoDblIrishDropped}\ firms with Irish structures and repeat the calculation
+on the remaining \CountNum{\CsNoDblIrishFirms}\ firms using the
+baseline parameters. Profit shifting accounts for
+\ShareNum{\CsNoDblIrishPsiEpsThree} percent of the pre-TCJA foreign
+tax advantage. Shifted income accounts for
+\ShareNum{\CsNoDblIrishShiftedPreEpsThree} percent of foreign
+profits before TCJA and \ShareNum{\CsNoDblIrishShiftedPostEpsThree}
+percent after.
 
 
 \section{Policy Counterfactuals}
@@ -4222,8 +4175,7 @@ the GILTI rules in effect from 2018 through 2025, then repeat the
 exercise under the U.S.~rules that apply to tax years beginning after
 2025. In both cases, we assume that the foreign minimum tax is
 creditable against the applicable U.S.~tax on foreign earnings and
-hold productive activity fixed. The exercise is partial equilibrium: we
-take prices, interest rates, and all other tax rates as given.
+hold productive activity, prices, and all other tax rates fixed. 
 
 Consider a dollar of shifted income that remained abroad after TCJA.
 In the baseline, the firm pays \CentsNum{\PtDollarHavenBefore} cents to the foreign government and
@@ -4233,26 +4185,26 @@ in the United States, where it would pay 21 cents. With the foreign
 minimum tax, the firm pays \CentsNum{\PtDollarHavenAfter} cents abroad and owes no additional
 U.S.~tax on that dollar. The tax saving from shifting falls from
 \CentsNum{\PtDollarGainBefore} to \CentsNum{\PtDollarGainAfter} cents per dollar.
-
 The model translates this narrower tax gap into a decline in shifted
 income. With the baseline elasticity of $\eta=0.50$, the fraction
 of post-TCJA shifted income that remains abroad under the minimum tax
-is $(\CentsNum{\PtDollarGainAfter}/\CentsNum{\PtDollarGainBefore})^{0.50}$. This implies that
-\RoundNum{\PtHomeGiltiEpsThree} percent of the shifted income that
-remained abroad after TCJA returns to the United States.
+is  $(\CentsNum{\PtDollarGainAfter}/\CentsNum{\PtDollarGainBefore})^{0.50}$. 
+The remaining \RoundNum{\PtHomeGiltiEpsThree} percent returns
+to the United States.
 
-The United States collects corporate income tax on the income that
-comes back, but it gives up the GILTI revenue it previously collected
-on shifted income. In the baseline, the revenue gained on the income
-that returns is smaller than the GILTI revenue given up. The foreign
+Under the OECD policy, the United States collects corporate income tax on the income that
+comes back, but gives up the GILTI revenue it previously collected
+on shifted income under TCJA. For our baseline parameterization, we find
+that the revenue gained on the onshored income
+is smaller than the GILTI revenue given up. The foreign
 government collects more revenue because the higher tax rate more
 than offsets the reduction in the income it taxes. The overall
 effect on U.S.~revenue depends on how much shifted income was subject
-to an additional U.S.~tax before the minimum tax.
+to an additional U.S.~tax before the minimum tax applied.
 
-We repeat the exercise under the U.S.~rules that apply to tax years
+We repeat the exercise using the U.S.~rules that applied to tax years
 beginning after 2025, when net controlled foreign corporation tested
-income (NCTI) replaces GILTI. At a foreign tax rate of 5 percent, the
+income (NCTI) replaced GILTI. At a foreign tax rate of 5 percent, the
 new rules raise the additional U.S.~tax on shifted income from \CentsNum{\PtDollarUsBefore}
 to \CentsNum{\PtDollarUsNcti} cents per dollar.\footnote{%
 Under the post-2025 rules, the 40 percent deduction leaves
@@ -4260,59 +4212,56 @@ Under the post-2025 rules, the 40 percent deduction leaves
 U.S.~corporate tax rate. In the model, the credit offsets 90 percent
 of the 5 percent foreign tax, leaving a residual U.S.~tax of
 $0.21(1-0.40)-0.90(0.05)=0.081$ per dollar.}
-We first let shifted income adjust to the
-new U.S.~rules. The foreign minimum tax then reduces the tax saving
-from shifting from \CentsNum{\PtDollarGainNcti} to \CentsNum{\PtDollarGainAfter} cents per dollar. At our baseline
-elasticity, \RoundNum{\PtHomeNctiEpsThree} percent of the shifted
-income still abroad under the new U.S.~rules returns to the United
-States. The U.S.~revenue loss is larger than under GILTI because
+Assuming the shifted income has adjusted to the
+new U.S.~rules, the foreign minimum tax would reduce the tax saving
+due to shifting from \CentsNum{\PtDollarGainNcti} to \CentsNum{\PtDollarGainAfter} cents per dollar. 
+Using our baseline elasticity, this implies that \RoundNum{\PtHomeNctiEpsThree} percent of the shifted
+income returns to the United States. In this case, the U.S.~revenue loss is 
+larger than under GILTI because
 the Treasury gives up more tax per dollar of shifted income and
 recovers less revenue from the income that comes back.
 
-In both comparisons considered here, for a firm that pays the additional
-U.S.~tax on shifted income, the U.S.~Treasury collects more under 
-the applicable U.S.~tax rules alone than it would if foreign governments collected
-the 15 percent minimum tax: the Treasury gives up more U.S.~tax on 
-shifted income than it gains by taxing the income that returns.
-This comparison depends on the elasticity. Under GILTI, the United
-States loses revenue when $\varepsilon$ exceeds
-\ShareNum{\PtEpsStarGiltiFive}\ and gains when it is lower; under the
-post-2025 rules, it loses for any $\varepsilon$ above
-\ShareNum{\PtEpsStarNctiFive}.
-For a firm with excess foreign tax credits, which pays no additional
-U.S.~tax on shifted income, the United States gains revenue from the
-income that returns.
+The policy effects on U.S.~revenues depend on how much tax the 
+U.S.~Treasury already
+collects on shifted income and how much of that income returns.
+For a firm with excess foreign tax credits, the U.S.~tax on shifted
+income is already zero, so any profits that return raise U.S.~revenue.
+For a firm that pays a residual U.S.~tax on shifted income, the
+Treasury gives up that revenue and collects corporate income tax
+on the profits that return. Using our baseline elasticity, we predict that
+the U.S.~Treasury loses revenue under both sets of U.S.~tax rules, and foreign
+governments gain. Varying the elasticity, we find that the United States loses revenue when $\varepsilon$
+exceeds \ShareNum{\PtEpsStarGiltiFive} under GILTI or
+\ShareNum{\PtEpsStarNctiFive} under the post-2025 rules. Below the
+respective cutoffs, enough profit returns for U.S.~revenue to rise.
 
 
 \section{Conclusion}
 
 TCJA substantially reduced the foreign tax advantages reported by
-U.S.~multinationals. Using firms' income tax reconciliations, we show
+U.S.~multinationals. Using firms' income tax reconciliations, we showed
 that companies with larger pre-TCJA foreign tax advantages
 experienced larger post-TCJA increases in effective tax rates and
-larger declines in foreign profit shares. At the same time, we find
+larger declines in foreign profit shares. At the same time, we found
 little evidence that these firms changed their investment, R\&D,
 employment, or the location of productive capital differently from
 other firms in the same industry. The patterns point to a change
 in profit booking rather than a broad relocation of real activity.
 
 To distinguish shifted income from profits earned by foreign operations, 
-we use a model in which firms weigh the tax savings from shifting 
-income against the cost of doing so. The decline in reported 
-foreign profit shares helps us estimate how much shifted income 
-came back to the United States. The amounts firms report under 
-the GILTI provision help us estimate how much stayed abroad. Putting 
-these pieces together, we infer that shifted income accounted for
-\RoundNum{\GShiftedPreStatFiveEpsThree}\ percent of foreign profits 
-before the reform and that TCJA brought
-\RoundNum{\GRebookedStatFiveEpsThree}\ percent of it back.  We also use the model to ask what would happen if foreign governments
-collected a global minimum tax. The tax would bring some of the
-remaining shifted income back to the United States. Under both sets
-of U.S.~tax rules we study, we predict that foreign governments 
-gain revenue. For firms that pay the additional U.S.~tax on shifted
-income, at our baseline elasticity the U.S.~Treasury gives up more tax on 
-shifted income than it gains by taxing the income that returns;
-for firms with excess foreign tax credits, the United States gains.
+we used a model in which firms weigh the tax savings from shifting 
+income against the cost of doing so.
+The decline in the foreign profit share and the GILTI tax amounts 
+in company tax reconciliations were key inputs for quantifying the share 
+of pre-TCJA foreign profits attributable to shifting and the fraction 
+of that shifted income that returned after the reform.
+With these estimates, we also used the model to ask what would happen
+if foreign governments collected a global minimum tax. 
+The tax would bring some of the
+remaining shifted income back to the United States. 
+However, for firms already paying U.S.~tax on shifted income, 
+the revenue from taxing the profits that return would fall short of
+the revenue the U.S.~Treasury gives up.
 
 
 \newpage
@@ -4342,7 +4291,7 @@ We also include specific SIC codes used for industry classification.
 Every U.S.-publicly-listed company must report a reconciliation table 
 that decomposes accounting items detailing the gap between the statutory 
 tax rate and their effective rate. We collect the SEC filing URLs for 
-10K filings that can be merged with \citet{CompustatAnnual}. In Table
+10-K filings that can be merged with \citet{CompustatAnnual}. In Table
 \ref{tab:StageOneCounts}, we report that the total number of URLs used in our
 stage 1 extraction is  \CountNum{\InputUrlsTotal}.  Once we eliminate duplicates,
 the total number of unique SEC filings is \CountNum{\ReconUniqueFilings}.
@@ -4396,9 +4345,9 @@ Output from the second stage parsing is filtered to create the
 final firm panel dataset used in the regressions.  We keep 
 observations in the period 1998 to 2024 that have a match
 in \citet{CompustatAnnual} and pass the arithmetic check.
-Since each 10K filing reports the tax reconciliation for the 
+Since each 10-K filing reports the tax reconciliation for the 
 current year as well as, typically, two past years, we deduplicate the dataset
-by the priority rules described in Section \ref{sec:Data}: own-year
+by the priority rules: own-year
 before comparative, passing the arithmetic check before failing it,
 original filings before amendments, higher-confidence extractions
 before lower, and the earliest filing before later restatements. Table \ref{tab:StageTwoToFinal} shows row counts as
@@ -4413,9 +4362,9 @@ SIC codes summarized in Table \ref{tab:SICcodes}.
 Figure \ref{fig:CoverageByYear} reports the share of the Compustat
 population of Table \ref{tab:Coverage} for which we recover a
 reconciliation, by year. Coverage rises with the spread of machine-readable
-filings: it is \ShareNum{\ReconCovInit}\ percent in 1998, passes
+filings, starting at \ShareNum{\ReconCovInit}\ percent in 1998, passing
 two-thirds in 2004---which is why the descriptive figures of Section
-\ref{sec:Results} begin in that year---and reaches
+\ref{sec:Results} begin in that year---and reaching
 \ShareNum{\ReconCovGR}\ percent by 2008. Sales-weighted coverage is
 higher throughout, because the firms we miss are small.
 
@@ -4481,7 +4430,7 @@ no rule is assigned to \emph{other}. The assignment is exhaustive and
 one-to-one---every row receives exactly one category, and no row is
 split---and it is applied after deduplication, so the retained filing
 determines a firm-year's categories. Because the rules are ordered,
-specific provisions are tested before general patterns: GILTI, FDII,
+specific provisions are tested before general patterns. GILTI, FDII,
 BEAT, and Subpart F are matched by name before the broader foreign-rate
 patterns, and the transition tax and rate remeasurement before either,
 so that a row naming a TCJA provision is not absorbed by a generic
@@ -4505,7 +4454,7 @@ as reporting GILTI within other lines.
 
 Two boundaries are worth stating because they are judgment calls rather
 than consequences of the rules. Foreign currency translation and
-exchange gains and losses are excluded from \emph{international}: they
+exchange gains and losses are excluded from \emph{international} as they
 are not a differential between tax rates. Withholding taxes are
 excluded when the label does not identify them as foreign, since
 unqualified ``withholding taxes'' is also a domestic item. 
@@ -4520,7 +4469,7 @@ rate gap, against \ShareNum{\CatIntlSalesPct}\ percent for
 foreign concept, and they account for
 \ShareNum{\CatOtherForeignPpPct}\ percent of its absolute
 contribution. The residual is large, but it is not mostly misfiled
-international items: it is dominated by rows the filer itself labeled
+international items and dominated by rows the filer itself labeled
 ``other.'' Second, \ShareNum{\CatNoIntlFyPct}\ percent of firm-years
 have no international row at all. This is why a firm-year with no row in
 a category is treated differently in different places. The
@@ -4571,8 +4520,8 @@ for the regression are available.
 \bigskip
 \begin{tablenotes}[flushleft]
 \item[] \footnotesize{\textit{Notes:} 
-The table reports sample counts for stage 1 extracts of SEC 10K filings.
-Input URLs include Compustat-linked 10Ks and manually audited links.
+The table reports sample counts for stage 1 extracts of SEC 10-K filings.
+Input URLs include Compustat-linked 10-Ks and manually audited links.
 Non-HTML links and download failures are skipped in the stage 1 parsing.}
 \end{tablenotes}
 \end{threeparttable}
@@ -5132,31 +5081,53 @@ $^{*} p<0.10$, $^{**} p<0.05$, $^{***} p<0.01$.
   #1{\XtrScratch}\global\let\XtrScratch\relax}
 \newcommand{\XtrCell}[1]{\XtrValue{\CoefNum}{#1}\XtrValue{\StarBox}{#1Stars}}
 
+
 \subsection{User-Cost Controls for the Real-Activity Estimates\label{app:usercost}}
 
-Table~\ref{tab:UserCost} reports the checks on the real-activity estimates
-discussed in Section~\ref{sec:Results}. Panel A adds three pre-TCJA
-characteristics that govern how TCJA changed a firm's cost of investing,
-each interacted with the post-reform indicator. Panel B varies the
-industry controls and the post-reform window.
+Table~\ref{tab:UserCost} reports the checks on the real-activity
+estimates discussed in Section~\ref{sec:Results}. In Panel A, we
+interact the post-reform indicator with three pre-TCJA measures
+related to firms' cost of investing. These are the equipment share,
+the share of years with a tax-loss carryforward, and an indicator
+for GILTI exposure. Panel B varies the industry controls and the
+post-reform window.
 
-In Panel A, capital expenditures and employment rose after the reform
-at firms we classify as exposed to GILTI, relative to their industry
-peers. We do not read the estimate for capital expenditures as a
-response to the reform. On the larger sample that does not require the
-equipment share, it is \XtrValue{\ShareNum}{ucGiltiWideCapx} (\XtrValue{\ShareNum}{ucGiltiWideCapxSe}),
-and with three-digit industries it is \XtrValue{\ShareNum}{ucGiltiWideSicCapx} (\XtrValue{\ShareNum}{ucGiltiWideSicCapxSe}).
-Measured year by year relative to 2016, the coefficients for capital
-expenditures at these firms are \XtrValue{\ShareNum}{ucGiltiEsCapxEleven} (\XtrValue{\ShareNum}{ucGiltiEsCapxElevenSe})
-for 2011 and \XtrValue{\ShareNum}{ucGiltiEsCapxThirteen} (\XtrValue{\ShareNum}{ucGiltiEsCapxThirteenSe})
-for 2013, and no coefficient after 2016 is significant. The estimate for
-employment is \XtrValue{\ShareNum}{ucGiltiWideEmp} (\XtrValue{\ShareNum}{ucGiltiWideEmpSe})
-on the larger sample and \XtrValue{\ShareNum}{ucGiltiWideSicEmp} (\XtrValue{\ShareNum}{ucGiltiWideSicEmpSe})
-with three-digit industries. The employment estimate is significant in
-both. Measured year by year relative to 2016, the employment coefficients
-are negative in every year from 2011 to 2015 and positive in every year
-after; the 2015 coefficient is \XtrValue{\ShareNum}{ucGiltiEsEmpFifteen} (\XtrValue{\ShareNum}{ucGiltiEsEmpFifteenSe}),
-and no coefficient after 2016 is significant at the 5 percent level.
+In Panel A, capital expenditures and employment rose after the
+reform at firms we classify as exposed to GILTI, relative to their
+industry peers. To examine these results further, we omit the
+equipment-share control, which lets us include firms for which
+that measure is missing. We estimate the specification on this
+larger sample using both the original industry groups and
+three-digit SIC industries.
+The pooled estimate for capital expenditures is smaller on the
+larger sample. It is
+\XtrValue{\ShareNum}{ucGiltiWideCapx}
+(\XtrValue{\ShareNum}{ucGiltiWideCapxSe}) with the original industry
+groups and \XtrValue{\ShareNum}{ucGiltiWideSicCapx}
+(\XtrValue{\ShareNum}{ucGiltiWideSicCapxSe}) with three-digit
+industries. The event study shows differences before the reform.
+Relative to 2016, the coefficients are
+\XtrValue{\ShareNum}{ucGiltiEsCapxEleven}
+(\XtrValue{\ShareNum}{ucGiltiEsCapxElevenSe}) in 2011 and
+\XtrValue{\ShareNum}{ucGiltiEsCapxThirteen}
+(\XtrValue{\ShareNum}{ucGiltiEsCapxThirteenSe}) in 2013. No
+coefficient after 2016 is statistically significant. 
+Given this pattern, we do not read the pooled estimate for capital expenditures 
+as a response to the reform.
+
+The positive pooled estimate for employment remains statistically
+significant on the larger sample with both industry definitions.
+It is \XtrValue{\ShareNum}{ucGiltiWideEmp}
+(\XtrValue{\ShareNum}{ucGiltiWideEmpSe}) with the original industry
+groups and \XtrValue{\ShareNum}{ucGiltiWideSicEmp}
+(\XtrValue{\ShareNum}{ucGiltiWideSicEmpSe}) with three-digit
+industries. Relative to 2016, the event-study coefficients are
+negative in every year from 2011 to 2015 and positive in every year
+afterward. The 2015 coefficient is
+\XtrValue{\ShareNum}{ucGiltiEsEmpFifteen}
+(\XtrValue{\ShareNum}{ucGiltiEsEmpFifteenSe}), and no coefficient
+after 2016 is statistically significant at the 5 percent level.
+
 
 \begin{table}[!tp]
 \centering
@@ -5228,11 +5199,13 @@ machinery, equipment, and buildings, averaged over 2013--2016 and
 standardized; loss years is the share of 2013--2016 years with a tax-loss
 carryforward; GILTI exposure is an indicator for a 2013--2016 foreign tax
 rate below 13.125 percent and foreign pretax income above a 10 percent
-return on foreign tangible capital. ``Alone'' and ``with the others'' are
-separate regressions on the same firms; the last three columns come from
-the regression with all four characteristics. In Panel B, the baseline
-is Table~\ref{tab:PooledDiDRA}; ``3-digit industry'' replaces the industry
-groups with three-digit SIC codes in the industry-by-year effects.
+return on foreign tangible capital. 
+``Alone'' and ``with the others'' are separate regressions on the
+same firms. The three user-cost columns come from the regression
+with all four characteristics. In Panel B, the baseline is
+Table~\ref{tab:PooledDiDRA}. The firm counts are for the baseline
+specification. ``3-digit industry'' replaces the industry groups
+with three-digit SIC codes in the industry-by-year effects.
 Standard errors clustered by firm are in parentheses.
 $^{*} p<0.10$, $^{**} p<0.05$, $^{***} p<0.01$.
 \end{tablenotes}

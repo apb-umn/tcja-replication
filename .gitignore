@@ -7,6 +7,6 @@ data/analysis/
 run_all.log
 paper/Inputs/slide_data/
 paper/*.aux paper/*.bbl paper/*.blg paper/*.log paper/*.out paper/*.toc paper/*.synctex.gz
-paper/tcja_draft6.pdf
+paper/tcja.pdf
 __pycache__/
 .DS_Store

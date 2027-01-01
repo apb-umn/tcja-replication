@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_all.sh -- rebuild every table, figure and number in tcja_draft6.tex from
+# run_all.sh -- rebuild every table, figure and number in tcja.tex from
 # data/tax_reconciliation_panel_shareable.csv + your own Compustat extract.
 #
 #   bash run_all.sh            full run (merge, analysis, paper inputs, PDF, comparison)
@@ -127,8 +127,8 @@ run "4.8 build_category_diagnostics.py (Appendix A category table)"             
 # ---------------------------------------------------------------- 5. PDF
 if [ "${1:-}" != "--no-pdf" ]; then
   if command -v pdflatex >/dev/null; then
-    ( cd paper && run "5. pdflatex/bibtex tcja_draft6.tex" bash -c "pdflatex -interaction=nonstopmode tcja_draft6.tex && bibtex tcja_draft6 && pdflatex -interaction=nonstopmode tcja_draft6.tex && pdflatex -interaction=nonstopmode tcja_draft6.tex" )
-    say "PDF: paper/tcja_draft6.pdf"
+    ( cd paper && run "5. pdflatex/bibtex tcja.tex" bash -c "pdflatex -interaction=nonstopmode tcja.tex && bibtex tcja && pdflatex -interaction=nonstopmode tcja.tex && pdflatex -interaction=nonstopmode tcja.tex" )
+    say "PDF: paper/tcja.pdf"
   else
     say "pdflatex not found; skipping the PDF (paper/Inputs is complete)"
   fi

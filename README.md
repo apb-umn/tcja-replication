@@ -2,7 +2,7 @@
 
 **Foreign Tax Advantages after the U.S. Tax Reform of 2017**
 Anmol Bhandari (University of Minnesota) and Ellen R. McGrattan (University of Minnesota)
-Draft 6, December 2026 (`paper/tcja_draft6.tex`).
+Version of 31 December 2026 (`paper/tcja.tex`).
 
 This package rebuilds every table, figure and in-text number of the paper from
 a firm-year panel of effective-tax-rate (ETR) reconciliations extracted from
@@ -50,7 +50,7 @@ tcja_replication/
 │   └── precomputed/                             extraction-stage summaries and fallbacks for optional inputs (see §4.4)
 ├── analysis/                       35 Python scripts (the analysis layer) incl. sic_industry.py
 ├── paper/
-│   ├── tcja_draft6.tex, tcja_refs.bib, jpe.bst
+│   ├── tcja.tex, tcja_refs.bib, jpe.bst
 │   ├── Inputs/                     builders of the datatool CSVs (+ 2 frozen CSVs, see §4.4)
 │   └── section4/code/theory_calibration.jl      Tables 9 and 10 (Julia)
 ├── reference/
@@ -284,7 +284,7 @@ bash run_all.sh                 # or: PYTHON=... JULIA=... bash run_all.sh
 | 4.7b | `tables/build_{section4_bootstrap,pillar_two,mean_reversion}_table.py`, `build_case_study_samples.py`, `build_draft_extras.py` | bootstrap standard errors, minimum tax, Table B.3, §3.3 exclusions, Tables B.4–B.5 and in-text numbers | `paper/Inputs/tables/{section4_bootstrap_se,pillar_two,mean_reversion,case_study_samples,draft_extras}.csv` |
 | 4.8 | `analysis/build_category_diagnostics.py` | Appendix A category table | `paper/Inputs/tables/category_diagnostics.csv` |
 | 4.9 | `paper/Inputs/check_inputs_consistency.py` | 99 cross-file checks (e.g. channel betas sum to β_ETR) | exits non-zero on failure |
-| 5 | `pdflatex`, `bibtex` | compiles `paper/tcja_draft6.pdf` | |
+| 5 | `pdflatex`, `bibtex` | compiles `paper/tcja.pdf` | |
 | 6 | `compare_to_reference.py` | cell-by-cell diff of the files the draft loads | |
 
 Run `bash run_all.sh --no-pdf` to stop after step 4. To re-run a single step,
@@ -324,7 +324,7 @@ sample screen that drops financial firms) is the single function in
 
 The first release of this package (October 2026) reproduced draft 5, the version sent
 to NBER in September 2026; it remains in the git history. This release reproduces
-draft 6. `reference/nber_draft/` still holds the inputs and PDF of the NBER version.
+draft 6 as revised through 31 December 2026 (items 4 and 5). `reference/nber_draft/` still holds the inputs and PDF of the NBER version.
 
 1. **Pre-TCJA exposure.** Exposure is the 2013-2016 average of the international line of
    the reconciliation. Years in which a firm has a reconciliation table but no
@@ -368,6 +368,23 @@ draft 6. `reference/nber_draft/` still holds the inputs and PDF of the NBER vers
      estimates under Table B.4 (step 3.25b, new).
    * Table B.3 prints significance stars and the average of the instrumented placebos.
 
+5. **Version of 2026-12-31.** The paper was edited throughout and the file is now
+   `paper/tcja.tex`. No script, input or estimate changed: every CSV under
+   `paper/Inputs` is identical to the release of 2026-12-28, and table, figure, equation
+   and section numbers are the same. Differences in what the text prints:
+   * The cash-tax comparison is a footnote in Section 3.2.1 and gives the pooled
+     coefficient only. The ratio of the cash to the book coefficients after 2016 is no
+     longer printed.
+   * The instrumented estimate net of the average placebo (Section 3.2.2) and the
+     plug-in arithmetic for the shifted share (Section 4.2) are no longer printed, nor
+     is the GILTI top-up rate on its own. The shares themselves are unchanged.
+   * The share of shifted income that returned at a curvature of 4 is printed as a
+     number (Section 4.3).
+   * The bibliography has one new entry.
+
+   The inputs behind the numbers that are no longer printed are still built
+   (`tables/draft_extras.csv`, `tables/mean_reversion.csv`).
+
 What to expect from `compare_to_reference.py` (against `clean_rebuild`):
 
 * **All inputs (Compustat, Segments, Exhibit 21), April 2026 vintage:** 48 of 48 files
@@ -384,8 +401,8 @@ What to expect from `compare_to_reference.py` (against `clean_rebuild`):
 ## 7. Modifications made for this package
 
 The analysis and paper scripts are copied verbatim from the authors'
-repository (`github.com/apb-umn/TaxReconciliation`, commit `cdd21ad0`,
-2026-12-28). Every edit is marked `# [replication package]` and only adds a
+repository (`github.com/apb-umn/TaxReconciliation`, commit `3a414bd6`,
+2026-12-31). Every edit is marked `# [replication package]` and only adds a
 fallback for a file that is not in the package; with all inputs present the
 code paths are the originals.
 

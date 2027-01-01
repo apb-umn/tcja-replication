@@ -3,13 +3,13 @@
 
     python3 compare_to_reference.py [--ref reference/clean_rebuild/paper_inputs]
 
-Every CSV that tcja_draft6.tex loads is compared cell by cell (numeric cells
+Every CSV that tcja.tex loads is compared cell by cell (numeric cells
 with relative tolerance 1e-6). 'clean_rebuild' is what this package produced on
 the authors' machine (see README, section 6, for the changes since the NBER draft).
 """
 import argparse, re, os, pandas as pd, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("--ref", default="reference/clean_rebuild/paper_inputs"); a = ap.parse_args()
-tex = open("paper/tcja_draft6.tex").read(); pre = tex[: tex.index("\\begin{document}")]
+tex = open("paper/tcja.tex").read(); pre = tex[: tex.index("\\begin{document}")]
 live = sorted(set(re.findall(r"\\DTLloaddb\{\w+\}\{\\Inputs/([^}]+)\}", pre)) | set(re.findall(r"\\pgfplotstableread(?:\[[^]]*\])?\{\\Inputs/([^}]+)\}", tex)))
 tally = {}
 for f in live:
